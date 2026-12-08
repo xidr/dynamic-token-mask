@@ -52,7 +52,7 @@ Before marking a Foundry version verified in the manifest, exercise the implemen
 
 Use the runtime case in [Check an enabled Foundry module](../../../knowledge-base/how-to/check-a-foundry-module.md). Record the designated host, Foundry build, module revision and roles for this run. The [environment note](../reference/environment.md) records the current test-world arrangements.
 
-As GM, open **Portrait Mask Editor** in Configure Settings, frame a dedicated static portrait and save. Compare the rendered crop on two matching tokens in the GM and player sessions. Reopen the editor to verify persistence, remove the mask and confirm the original art returns on both clients. The [editor verification procedure](verify-portrait-mask-editor.md) owns the fixtures, role checks and recorded observations.
+As GM, open **Portrait Mask Editor** in Configure Settings, frame a dedicated static portrait and save. Confirm the editor closes and one green success notification appears on the GM client. Compare the rendered crop on two matching tokens in the GM and player sessions. Reopen the editor to verify persistence, remove the mask and confirm the original art returns on both clients. The [editor verification procedure](verify-portrait-mask-editor.md) owns the fixtures, role checks and recorded observations.
 
 ## Related
 

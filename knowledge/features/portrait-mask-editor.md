@@ -1,7 +1,7 @@
 ---
 title: Portrait mask editor
 created: 2026-11-23
-updated: 2026-11-24
+updated: 2026-12-08
 tags: [feature, editor, rendering]
 status: active
 source: scripts/mask-editor.mjs, scripts/mask-geometry.mjs and tests/mask-editor.test.mjs
@@ -28,7 +28,8 @@ Use a GM-only settings menu and a ready-world API that can open the same editor 
 - Use **Show border** to enable an inward border for the selected shape. The color picker and width slider are available while it is on. A fresh border is black and 2% of the square crop side. Preview changes immediately and save them with the mask. Turning off a custom border preserves its color and width on save. See [Colored mask borders](colored-mask-borders.md).
 - Drag the center to move the mask and the right handle on the outline to resize it. The numeric fields express the center as percentages of width and height. The size field and slider express the frame half-size as a percentage of the shorter side. The square frame stays inside the source. **Reset Frame** centers and fits the selected shape. A replacement image with different dimensions prompts a review before saving the refitted mask.
 - The square preview displays both the source's transparency and the transparent area outside the outline on a checkerboard. Foundry applies the token's own texture settings when fitting that square.
-- The editor shows an inline notice that **Save Mask** and **Remove Mask** affect eligible tokens using the exact path throughout the world. **Cancel** discards the draft. A stale snapshot or failed write shows feedback and preserves the saved state. After a conflict, reload the image in the editor to obtain the current mask.
+- The editor shows an inline notice that **Save Mask** and **Remove Mask** affect eligible tokens using the exact path throughout the world. A successful **Save Mask** closes the editor, then shows one local green Foundry success notification using the translated “Mask saved.” message. A successful **Remove Mask** keeps the editor open with inline feedback. **Cancel** discards the draft.
+- The editor stays open during a pending save. A stale snapshot or failed write keeps the draft open with inline feedback and preserves the saved state. After a conflict, reload the image in the editor to obtain the current mask.
 
 ## Out of scope
 
@@ -37,6 +38,8 @@ Animated source images and token-specific fit previews. Simultaneous edits from 
 ## Implementation
 
 `scripts/main.js` registers the GM menu and API. `scripts/mask-editor.mjs`, `scripts/mask-geometry.mjs` and `templates/mask-editor.hbs` implement the editor. `scripts/mask-renderer.mjs` provides crop drawing and `scripts/mask-store.mjs` checks expected snapshots. `styles/module.css`, `lang/en.json` and `lang/ru.json` provide presentation and labels.
+
+On 2026-12-08, the Node editor tests verified that Save waits for persistence, closes the editor, restores opener focus and requests one localized Foundry success notification. They also covered reopening the saved frame, rejected and stale writes, and inline Remove feedback. The GM live checks for Settings, file picker and API entry points are pending. [Editor verification](../how-to/verify-portrait-mask-editor.md#save-and-close)
 
 On 2026-11-24, the full Node suite passed. Mask shape tests cover outlines, handle placement, shape switching and reset, preview clipping, reopening, Cancel and stale shape-only writes. On Foundry 14.369 at `d7e85f4`, the GM opened both editor entry points and verified the four outlines, shared framing, both hexagon handles, reset, Cancel, reopening and stale Save and Remove. The player saw the saved changes and had no editor entry in settings. [Shape results](../how-to/verify-mask-shapes.md#check-it-worked)
 

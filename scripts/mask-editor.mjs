@@ -364,7 +364,7 @@ export class MaskEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   #setMask(next, activeInput) {
     if (!sameFrame(next, this.#mask) || next.shape !== this.#mask.shape || next.border !== this.#mask.border) {
       this.#mask = next;
-      if (["Saved", "Removed"].includes(this.#message[0])) this.#status(null);
+      if (this.#message[0] === "Removed") this.#status(null);
     }
     this.#paint(activeInput);
   }
@@ -398,11 +398,11 @@ export class MaskEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       if (remove) {
         await this.#store.remove(this.#src, options);
         this.#snapshot = null;
+        this.#status("Removed");
       } else {
         this.#snapshot = await this.#store.save(this.#draftRecord(), options);
         this.#originalMask = this.#mask;
       }
-      this.#status(remove ? "Removed" : "Saved");
     } catch (error) {
       if (error instanceof MaskConflictError) {
         this.#status("Conflict", true);
@@ -410,9 +410,14 @@ export class MaskEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       }
       console.error(MODULE_ID + " | Could not write mask", error);
       this.#status(remove ? "RemoveFailed" : "SaveFailed", true);
+      return;
     } finally {
       this.#writing = false;
       this.#syncControls();
+    }
+    if (!remove) {
+      await this.close();
+      ui.notifications.success(localize("Saved"));
     }
   }
 

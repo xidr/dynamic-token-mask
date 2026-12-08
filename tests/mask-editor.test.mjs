@@ -96,11 +96,14 @@ let menus;
 let writeAttempts;
 let rejectWrite;
 let api;
+let notifications;
 beforeEach(() => {
   stored = {version: 1, masks: [{...original}]};
   menus = [];
   writeAttempts = 0;
   rejectWrite = false;
+  notifications = [];
+  globalThis.ui = {notifications: {success: message => notifications.push(message)}};
   opener.didFocus = false;
   globalThis.game = {
     ready: false,
@@ -137,13 +140,17 @@ function mockImage(t, decode = () => ({width: 400, height: 200, close() {}})) {
   t.mock.method(globalThis, "createImageBitmap", decode);
 }
 
-async function openImage() {
-  const editor = await api.openEditor();
+async function openImage(options) {
+  const editor = await api.openEditor("", options);
   const field = editor.parts.body.querySelector("file-picker");
   field.value = sourcePath;
   field.fire("input");
   await editor.loadImage();
   return editor;
+}
+
+function runAction(editor, action) {
+  return editor.constructor.DEFAULT_OPTIONS.actions[action].call(editor);
 }
 
 function numeric(editor, name, value) {
@@ -265,21 +272,28 @@ test("switching shapes keeps the source frame and a shape-only save survives reo
       [260, 40, 80, 80, 0, 0, 80, 80]);
     assert.equal(preview.operations[1][0], shape === "circle" ? "arc" : "moveTo");
   }
-  await editor.persist(false);
+  await runAction(editor, "save");
+  assert.equal(editor.rendered, false);
   assert.equal(writeAttempts, 0);
   assert.equal(stored.version, 1);
-  selectShape(editor, "hex-flat");
-  await editor.persist(false);
+  const changed = await openImage();
+  selectShape(changed, "hex-flat");
+  await runAction(changed, "save");
   assert.equal(stored.version, 2);
   assert.deepEqual(api.masks.get(sourcePath), {...original, shape: "hex-flat"});
-  selectShape(editor, "square");
-  await editor.close();
+  const canceled = await openImage();
+  assert.equal(canceled.parts.body.querySelector('[name="shape"]').value, "hex-flat");
+  selectShape(canceled, "square");
+  await runAction(canceled, "cancel");
 
   const reopened = await openImage();
   assert.equal(reopened.parts.body.querySelector('[name="shape"]').value, "hex-flat");
   assert.equal(writeAttempts, 1);
-  await reopened.persist(true);
+  await runAction(reopened, "remove");
   assert.equal(api.masks.get(sourcePath), null);
+  assert.equal(reopened.rendered, true);
+  assert.equal(reopened.parts.body.querySelector(".mask-status").textContent, "DTM.Removed");
+  assert.deepEqual(notifications, ["DTM.Saved", "DTM.Saved"]);
   await reopened.loadImage();
   assert.equal(reopened.parts.body.querySelector('[name="shape"]').value, "circle");
   await reopened.close();
@@ -344,20 +358,22 @@ test("a shape-only save makes other loaded editors stale for save and removal", 
   const stale = await openImage();
   selectShape(first, "square");
   selectShape(stale, "hex-pointy");
-  await first.persist(false);
+  await runAction(first, "save");
 
   const body = stale.parts.body;
-  for (const remove of [false, true]) {
-    await stale.persist(remove);
+  for (const action of ["save", "remove"]) {
+    await runAction(stale, action);
+    assert.equal(stale.rendered, true);
     assert.equal(body.querySelector(".mask-status").textContent, "DTM.Conflict");
     assert.equal(body.querySelector('[name="shape"]').value, "hex-pointy");
   }
+  assert.deepEqual(notifications, ["DTM.Saved"]);
   assert.deepEqual(api.masks.get(sourcePath), {...exact, shape: "square"});
   assert.equal(writeAttempts, 1);
 
   await stale.loadImage();
   assert.equal(body.querySelector('[name="shape"]').value, "square");
-  await Promise.all([first.close(), stale.close()]);
+  await stale.close();
 });
 
 test("save and remove use the loaded image, and failed writes preserve the saved mask", async t => {
@@ -372,28 +388,77 @@ test("save and remove use the loaded image, and failed writes preserve the saved
   path.value = "portraits/Other.png";
   path.fire("input");
   assert.equal(body.querySelector('[data-action="save"]').disabled, true);
-  await editor.persist(false);
+  await runAction(editor, "save");
   assert.equal(writeAttempts, 0);
   path.value = sourcePath;
   path.fire("input");
 
   rejectWrite = true;
-  await editor.persist(false);
+  await runAction(editor, "save");
+  assert.equal(editor.rendered, true);
   assert.equal(body.querySelector(".mask-status").textContent, "DTM.SaveFailed");
   assert.deepEqual(api.masks.get(sourcePath), original);
+  assert.deepEqual(notifications, []);
+  assert.equal(body.querySelector('[data-action="save"]').disabled, false);
   rejectWrite = false;
-  await editor.persist(false);
+  await runAction(editor, "save");
   assert.equal(api.masks.get(sourcePath).radius, 0.15);
 
+  const reopened = await openImage();
   rejectWrite = true;
-  await editor.persist(true);
-  assert.equal(body.querySelector(".mask-status").textContent, "DTM.RemoveFailed");
+  await runAction(reopened, "remove");
+  assert.equal(reopened.parts.body.querySelector(".mask-status").textContent, "DTM.RemoveFailed");
   assert.equal(api.masks.get(sourcePath).radius, 0.15);
   assert.equal(errors.mock.callCount(), 2);
   rejectWrite = false;
-  await editor.persist(true);
+  await runAction(reopened, "remove");
   assert.equal(api.masks.get(sourcePath), null);
-  await editor.close();
+  await reopened.close();
+});
+
+test("Save stays open while pending, then closes and notifies once after restoring opener focus", async t => {
+  startWorld(true);
+  mockImage(t);
+  const pickerButton = {isConnected: true, focus: t.mock.fn()};
+  const editor = await openImage({opener: pickerButton});
+  const body = editor.parts.body;
+  numeric(editor, "radius", 15);
+  const notify = t.mock.method(ui.notifications, "success", () => {
+    assert.equal(editor.rendered, false);
+    assert.equal(pickerButton.focus.mock.callCount(), 1);
+    assert.equal(api.masks.get(sourcePath).radius, 0.15);
+  });
+  const started = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const {set} = game.settings;
+  t.mock.method(game.settings, "set", async (...args) => {
+    started.resolve();
+    await release.promise;
+    return set(...args);
+  });
+
+  const saving = runAction(editor, "save");
+  await started.promise;
+  try {
+    assert.equal(editor.rendered, true);
+    for (const action of ["save", "remove", "cancel"]) {
+      assert.equal(body.querySelector('[data-action="' + action + '"]').disabled, true);
+      await runAction(editor, action);
+    }
+    assert.equal(editor.rendered, true);
+    assert.equal(pickerButton.focus.mock.callCount(), 0);
+    assert.equal(notify.mock.callCount(), 0);
+    assert.deepEqual(api.masks.get(sourcePath), original);
+  } finally {
+    release.resolve();
+    await saving;
+  }
+  assert.equal(editor.rendered, false);
+  assert.equal(writeAttempts, 1);
+  assert.deepEqual(notify.mock.calls.map(call => call.arguments), [["DTM.Saved"]]);
+  const reopened = await openImage();
+  assert.equal(reopened.parts.body.querySelector('[name="radius"]').value, 15);
+  await reopened.close();
 });
 
 for (const firstRemoves of [false, true]) {
@@ -416,18 +481,22 @@ for (const firstRemoves of [false, true]) {
       return set(...args);
     });
 
-    const pending = first.persist(firstRemoves);
+    const pending = runAction(first, firstAction);
     await started.promise;
-    const competing = second.persist(!firstRemoves);
+    const competing = runAction(second, secondAction);
     release.resolve();
     await Promise.all([pending, competing]);
 
     const body = second.parts.body;
+    assert.equal(first.rendered, firstRemoves);
+    assert.equal(second.rendered, true);
+    assert.deepEqual(notifications, firstRemoves ? [] : ["DTM.Saved"]);
     assert.equal(body.querySelector(".mask-status").textContent, "DTM.Conflict");
     assert.equal(body.querySelector('[name="radius"]').value, 10);
     assert.deepEqual(api.masks.get(sourcePath), firstRemoves ? null : {...original, radius: 0.15});
     assert.equal(writeAttempts, 1);
-    await Promise.all([first.close(), second.close()]);
+    if (first.rendered) await first.close();
+    await second.close();
   });
 }
 
@@ -526,17 +595,23 @@ test("border-only edits preview immediately, save, cancel and reopen with disabl
   assert.equal(body.querySelector(".mask-preview").getContext("2d").fillStyle, "#ff5500");
   const fills = body.querySelector(".mask-source").operations.filter(([op, rule]) => op === "fill" && rule === "evenodd");
   assert.equal(fills.length, 2);
-  await editor.persist(false);
+  await runAction(editor, "save");
   const border = {enabled: true, color: "#ff5500", widthPercent: 2.04};
   assert.deepEqual(api.masks.get(sourcePath), {...original, border});
-  enabled.checked = false;
-  enabled.fire("change");
-  assert.equal(width.disabled, true);
-  await editor.persist(false);
+  const saved = await openImage();
+  const savedBody = saved.parts.body;
+  const savedEnabled = savedBody.querySelector('[name="borderEnabled"]');
+  assert.equal(savedEnabled.checked, true);
+  savedEnabled.checked = false;
+  savedEnabled.fire("change");
+  assert.equal(savedBody.querySelector('[name="borderWidth"]').disabled, true);
+  await runAction(saved, "save");
   assert.deepEqual(api.masks.get(sourcePath), {...original, border: {...border, enabled: false}});
-  enabled.checked = true;
-  enabled.fire("change");
-  await editor.close();
+  const canceled = await openImage();
+  const canceledEnabled = canceled.parts.body.querySelector('[name="borderEnabled"]');
+  canceledEnabled.checked = true;
+  canceledEnabled.fire("change");
+  await runAction(canceled, "cancel");
   const reopened = await openImage();
   const controls = reopened.parts.body;
   assert.equal(controls.querySelector('[name="borderEnabled"]').checked, false);
