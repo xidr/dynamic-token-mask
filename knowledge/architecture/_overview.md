@@ -42,6 +42,13 @@ Use the [architect assignment guide](../how-to/architecture/work-as-an-architect
 
 ## Verified starting points
 
+### Trace a caller
+
+- A ring with explicit subject B uses B’s mask and source pixels. Follow [ring subject selection](diagrams/04-contracts/ring-subject-selection.md) to compare it with an implicit subject and an ordinary portrait.
+- A legacy circle keeps its stored version when read. Follow [read a legacy circle](content-and-compatibility.md#read-a-legacy-circle) from world startup to the first token draw or API read.
+- A superseded fade can finish loading after the next update. Follow the [interrupted image transition](diagrams/03-workflows/interrupted-transition.md) to see who can still install or restore its target.
+- For other callers start with the [Foundry event inventory](foundry-integration.md) and [crop consumers](rules-and-resolution.md#where-each-caller-draws).
+
 ### Follow a mask edit
 
 At `dc9a20d`, start with the [module context](diagrams/01-system/module-context.md) and follow **Next level** through the components, picker save and conditional-write contract. The [implementation baseline](migration-baseline.md) distinguishes source evidence from observed client behavior.

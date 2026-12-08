@@ -24,6 +24,8 @@ Checkpoint 1 completed on 2026-12-08. All four Mermaid diagrams rendered in the 
 
 **Checkpoint 2** — Every inventoried entry point leads to an owner and source evidence or a named gap. Walk an explicit ring subject, a legacy mask read and an interrupted transition from entry point to outcome. Check that the notes identify where each path differs from an ordinary placed token.
 
+Checkpoint 2 completed on 2026-12-08 against `dc9a20d`. All 15 hook registrations map to the [Foundry integration inventory](knowledge/architecture/foundry-integration.md). Starting from the overview, each of the three [checkpoint walks](knowledge/architecture/migration-baseline.md#caller-evidence) reached the responsible source and a matching regression test. The five new diagrams rendered in the standalone viewer. The six isolated Node test files passed all 78 cases, and the knowledge checks passed. Live evidence comes from the earlier runs listed in the baseline.
+
 ## Batch 3. Verify and hand off the baseline
 
 1. Follow the [architecture review procedure](knowledge/how-to/architecture/review-architecture-documentation.md). Render every diagram and inspect arrow direction, labels, parent links and reading order. Test the checkpoint questions starting from the overview. Correct documentation defects and record design concerns and evidence gaps separately.
