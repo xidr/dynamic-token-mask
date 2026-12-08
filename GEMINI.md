@@ -17,7 +17,7 @@ Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service s
 ## Hard rules
 
 - Use English for chat unless asked otherwise. Write project notes, comments and commits in English.
-- After plan approval, work in a linked task worktree on `task/<slug>`. Reuse the assigned Codex checkout wherever it resides. Preserve unrelated changes. The user approves merges and handles pushes.
+- After plan approval, work in a linked task worktree on `task/<slug>`. Reuse the worktree assigned to the task at its existing path, including an IDE-managed worktree. If none is assigned, create `.worktree/<task-name>/` at the root of the module’s main checkout. Preserve unrelated changes. The user approves merges and handles pushes.
 - Run the full suite before committing changes beyond Markdown. Start bug fixes with a failing test or document why the runner cannot reproduce the issue. Preserve existing test coverage.
 - Foundry can serve the entire module directory. Keep secrets, private material, personal identifiers and rule-book content outside it. Keep rule books outside Data/.
 - Keep the module system-independent, English and Russian translation keys aligned, and module UI CSS scoped under `.dynamic-token-mask`.
@@ -95,10 +95,11 @@ AGENTS.md routes Codex to CODEX.md and Gemini to GEMINI.md. Mirror What this is,
 ### 3. After approval — Launch the Swarm (Coordinator)
 Once the user approves the plan and batch:
 1. Write the approved plan verbatim to `<appDataDir>/brain/<conversation-id>/scratch/PLAN.md`
-   (for Batch 1, before the worktree exists).
+   for Batch 1. Check the attached checkout and `git worktree list`. Give the builder the absolute
+   path of the assigned worktree, or the new path under the module root specified in Hard rules.
 2. Name the swarm: `swarm{action: "title", title: "<task title>"}`.
 3. Spawn `@builder` with a **fresh** context (no `fork`) pinned to the chosen `Builder:` model:
-   `swarm{action: "add", name: "builder", model: "<chosen-builder-model>", brief: "You own task/<slug> in .worktrees/<slug>. Follow Workflow §3–§5 in GEMINI.md: create the worktree, copy <scratch>/PLAN.md verbatim to PLAN.md in the worktree root and commit it first, then implement steps <X–Y>. After the applicable checks pass, post the absolute worktree path, base branch (main), covered steps and check results to @reviewer for changes beyond Markdown or when the user requests review. For Markdown-only work without a review request, report directly to @coordinator."}`
+   `swarm{action: "add", name: "builder", model: "<chosen-builder-model>", brief: "You own task/<slug> at <absolute task path>. Follow Workflow §3–§5 in GEMINI.md for worktree setup, copy <scratch>/PLAN.md verbatim to PLAN.md in the worktree root and commit it first, then implement steps <X–Y>. After the applicable checks pass, post the absolute worktree path, base branch (main), covered steps and check results to @reviewer for changes beyond Markdown or when the user requests review. For Markdown-only work without a review request, report directly to @coordinator."}`
 4. Spawn `@reviewer` for changes beyond Markdown or when the user requests review. Use a **fresh**
    context (no `fork`) pinned to `gemini-4-neon-high`. If the user requests review later, the
    Coordinator spawns the reviewer if needed and arranges the handoff in §5.
@@ -106,8 +107,7 @@ Once the user approves the plan and batch:
 5. End your turn by showing the user the `open_board` link from the `swarm` result on its own line.
 
 ### 4. Per step (inside `@builder`)
-1. **Worktree & `PLAN.md` (before Step 1):** Create `git worktree add -b task/<slug> .worktrees/<slug> main`
-   and run the worktree setup command. Documentation-only tasks (only Markdown changes) skip the
+1. **Worktree & `PLAN.md` (before Step 1):** Reuse the assigned worktree at its existing path. On an assigned detached checkout, verify the approved base revision and create the task branch in place. Only when no worktree is assigned, run `git worktree add -b task/<task-name> .worktree/<task-name>/ main` from the module’s main checkout root. Verify the checkout root and branch, then run the worktree setup command. Documentation-only tasks (only Markdown changes) skip the
    setup command and the test runs below. On Batch 1, copy `<scratch>/PLAN.md` verbatim to `PLAN.md`
    in the worktree root and commit it before any other change; on Batch 2+, `PLAN.md` is already
    committed in the worktree.

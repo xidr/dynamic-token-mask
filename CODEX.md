@@ -22,11 +22,14 @@ Inspect the affected code and propose requirements, a testable plan, the first b
 - Standard: implementation crosses components or needs investigation within known contracts.
 - Difficult: correctness depends on a design decision, migration, concurrency or compatibility.
 
-After approval, inspect the chat's attached checkout and `git worktree list`. Reuse the linked
-worktree assigned to this feature, including an app-managed worktree outside `.worktrees/`. On a
-fresh detached task checkout based on the approved revision, create the assigned `task/<slug>`
-branch in place. If a worktree belongs to another task, leave it alone. If this feature has no
-worktree yet, create one from `main`. Keep its original path throughout the chat.
+After approval, inspect the chat's attached checkout and `git worktree list`. Reuse the worktree
+assigned to this feature at its existing path. On an assigned detached checkout, verify the approved
+base revision and create the task branch in place. If none is assigned, run the following from the
+root of the module’s main checkout, substituting the task name:
+
+    git worktree add -b task/<task-name> .worktree/<task-name>/ main
+
+Verify the selected root and branch before editing. Leave other tasks’ worktrees alone.
 Commit `PLAN.md` in the task worktree with the chosen workflow, branch, requirements, numbered
 steps, affected files and acceptance checks. This module needs no dependency installation.
 

@@ -30,7 +30,7 @@ Foundry serves files from its data directories, including Markdown notes. Do not
 
 ## Worktree handbook links
 
-The installed module and the shared handbook are siblings under `Data/modules/`. Module links use the same layout in a linked worktree. If the task checkout lives elsewhere, run this from its root to make the handbook available beside it. An existing sibling that points elsewhere requires a different worktree parent.
+The installed module and the shared handbook are siblings under `Data/modules/`. Module links use the same layout in a linked worktree. For a new project-root worktree this puts the handbook link in `.worktree/knowledge-base`. For an already assigned worktree it uses that checkout’s existing parent. Run the command from the task checkout. If the sibling path is occupied by a different file or directory, report the conflict to the user before changing it.
 
 ```bash
 handbook=/opt/foundry-dev/foundrydata/Data/modules/knowledge-base

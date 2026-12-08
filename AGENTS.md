@@ -26,7 +26,7 @@ Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service s
 ## Hard rules
 
 - Use English for chat unless asked otherwise. Write project notes, comments and commits in English.
-- After plan approval, work in a linked task worktree on `task/<slug>`. Reuse the assigned Codex checkout wherever it resides. Preserve unrelated changes. The user approves merges and handles pushes.
+- After plan approval, work in a linked task worktree on `task/<slug>`. Reuse the worktree assigned to the task at its existing path, including an IDE-managed worktree. If none is assigned, create `.worktree/<task-name>/` at the root of the module’s main checkout. Preserve unrelated changes. The user approves merges and handles pushes.
 - Run the full suite before committing changes beyond Markdown. Start bug fixes with a failing test or document why the runner cannot reproduce the issue. Preserve existing test coverage.
 - Foundry can serve the entire module directory. Keep secrets, private material, personal identifiers and rule-book content outside it. Keep rule books outside Data/.
 - Keep the module system-independent, English and Russian translation keys aligned, and module UI CSS scoped under `.dynamic-token-mask`.
