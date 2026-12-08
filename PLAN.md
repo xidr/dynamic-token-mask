@@ -13,6 +13,8 @@ Start at the [project assignment](knowledge/architecture/_overview.md#project-ag
 
 **Checkpoint 1** — Render all four diagrams. Starting from the architecture overview, find the stored key, the component that checks a stale edit and the path by which a player sees the result. Confirm that the queue diagram states what it guarantees within one client and what remains possible with two GMs.
 
+Checkpoint 1 completed on 2026-12-08. All four Mermaid diagrams rendered in the standalone viewer. The overview route reaches the stored key, local queue checks and player update path. Knowledge checks passed and the six isolated test files passed all 78 cases. Historical GM/player evidence and open caller traces are listed in the [baseline](knowledge/architecture/migration-baseline.md).
+
 ## Batch 2. Trace the other entry points and shared contracts
 
 1. Follow settings, file picker and public API callers separately. Trace save, removal, cancel, reload and older stored records. Record when consumers can use the API, each permission check and what data survives reload.

@@ -44,6 +44,8 @@ Use the [architect assignment guide](../how-to/architecture/work-as-an-architect
 
 ### Follow a mask edit
 
+At `dc9a20d`, start with the [module context](diagrams/01-system/module-context.md) and follow **Next level** through the components, picker save and conditional-write contract. The [implementation baseline](migration-baseline.md) distinguishes source evidence from observed client behavior.
+
 | Step | Owner and contract |
 |---|---|
 | Register storage and controls | On `init`, the entry script registers the world setting and exposes `masks` and `openEditor` on the module API. On `setup` it registers the restricted GM editor menu. [Storage contract](../reference/mask-storage.md) |

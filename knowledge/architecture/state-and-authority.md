@@ -3,14 +3,17 @@ title: "State and authority"
 created: 2026-12-08
 updated: 2026-12-08
 tags: [architecture]
-status: draft
+status: active
 ---
 
 # State and authority
 
-**Pending project-agent documentation.** Trace a save, removal or refresh from requester to permitted writer and observing clients. Distinguish a persisted mask from temporary editor or rendering state. Check retry, reload and competing writers against the [storage reference](../reference/mask-storage.md).
+| State | Owner and lifetime | Reader or writer |
+|---|---|---|
+| Loaded snapshot and draft frame | One [MaskEditor](../../scripts/mask-editor.mjs) window, from `loadImage` | The GM edits locally. `persist` sends the original snapshot as the expectation and adopts the returned record after success. |
+| Saved collection | Restricted, hidden world setting `dynamic-token-mask.masks`, with entries keyed by the exact `src` string | [MaskStore](../../scripts/mask-store.mjs) reads the collection through Foundry settings. Its write guard requires a GM in a ready world. Save writes the whole collection. |
+| Pending operations | One promise queue per store instance | `#write` checks the current record after earlier local writes settle. A failed operation rejects its caller and leaves the queue available. Two GMs can read the same old collection and overwrite each other's changes, even for different paths. |
+| Change baseline | One map per client | `initialize` seeds it at ready. Setting `onChange` compares records, updates the baseline and emits changed paths locally. |
+| Visible crop | One client's renderer, while eligible | [MaskRenderer](../../scripts/mask-renderer.mjs) owns derived texture references. Foundry supplies the original token art and transform. On removal the renderer releases its crop and restores the original if its own texture is still installed. On reload the ready handler reads persisted masks and processes local placeables. |
 
-| Action and requester | Reader and permitted writer | Storage or lifetime | Visibility to other roles | Retry, reload and evidence |
-|---|---|---|---|---|
-
-[Architecture assignment](_overview.md#project-agent-assignment)
+[Save workflow](diagrams/03-workflows/save-from-picker.md) · [Conditional write contract](diagrams/04-contracts/conditional-save.md) · [Storage evidence](../reference/mask-storage.md) · [Architecture overview](_overview.md)
