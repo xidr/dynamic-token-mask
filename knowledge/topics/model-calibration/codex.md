@@ -35,3 +35,4 @@ See [Model calibration](_overview.md) for the schema.
 | 2026-12-08 | project-worktree-location | workflow | Codex | Applied generalized revision `070d5bc` | Checked the project-root path and assigned-checkout guidance | 0 | — | Used the new location for the module task itself. |
 | 2026-12-08 | concise-answers | docs | Codex | Applied generalized revision `a0962e2` | Checked shared hard rules | 0 | — | Adopted the approved wording for user-facing answers. |
 | 2026-12-08 | component-implementation | docs | Codex | Applied generalized revision `8e8eb2a` | Traced the three Level 4 diagrams against the store, renderer and tests | 0 | — | All three module diagrams rendered, knowledge checks passed and all 78 Node tests passed. |
+| 2026-12-08 | close-editor-on-save | feature | Codex | Sol Medium, 1 implementation batch and 1 routine finish | Astra Medium, Accept | 0 | None | CLI agents. Live Foundry verification pending. |
