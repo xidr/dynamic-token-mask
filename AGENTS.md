@@ -2,6 +2,15 @@
 
 Codex reads CODEX.md. Antigravity reads GEMINI.md. Delegated roles follow their assignment.
 
+## User-assigned role
+
+The user chooses the role for each planner or architect chat. If the assignment is unclear, ask which role the user wants before starting either workflow.
+
+- [Work as a planner](knowledge/how-to/work-as-a-planner.md) when the user asks you to plan a feature.
+- [Work as an architect](knowledge/how-to/architecture/work-as-an-architect.md) when the user assigns architecture design, documentation, review, or a decision.
+
+When a plan needs an architecture decision, the planner gives the user a prompt for a separate architect chat. The user brings the agreed decision back to the original planner chat and asks the planner to continue.
+
 ## What this is
 
 Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service stores one mask per exact image path in a world setting. Read README.md for implementation status. Foundry loads the local `main` checkout directly. The [environment note](knowledge/reference/environment.md) identifies the installed path. Use `git rev-parse HEAD` there to identify the deployed revision. For live checks, obtain the designated world, host and server URL from the operator and use the GM and player roles specified by the scenario.

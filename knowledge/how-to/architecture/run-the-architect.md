@@ -37,7 +37,7 @@ The checkpoint answers one question: does the existing approved architecture cov
 
 Give the user a prompt that makes sense in a fresh session. Fill in the paths, revision, evidence, and question before handing it over.
 
-> Review the architecture for <feature or family> at <repository or worktree path and revision>.
+> Act as the architect in this chat. Review the architecture for <feature or family> at <repository or worktree path and revision>.
 >
 > The user wants <observable behavior and constraints>. My proposed approach is <approach>. The current owner is <path and symbol>. Its documented contract is <note and section>.
 >
@@ -45,7 +45,7 @@ Give the user a prompt that makes sense in a fresh session. Fill in the paths, r
 >
 > Please settle this question: <specific decision about ownership or shared behavior>.
 >
-> Follow [Resolve a planner’s architecture question](resolve-a-planner-architecture-question.md). Check for other affected callers, settle the design with me, and give me a decision I can take back to the planner.
+> Start at the architect guide in the project’s `AGENTS.md` and follow “Resolve a planner’s architecture question.” Check for other affected callers, settle the design with me, and give me a decision I can take back to the planner.
 
 ## Resume planning
 

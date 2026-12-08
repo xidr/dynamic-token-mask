@@ -42,6 +42,7 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 - [Verify native token previews and transitions in Foundry](how-to/verify-native-token-previews-and-transitions.md) — role-based checks for held drags, configuration and image transitions. Read when: verifying native token workflows in a designated world.
 - [Verify static token masks in Foundry](how-to/verify-static-token-masks.md) — GM and player runtime checks. Read when: verifying the renderer in a designated world.
 - [Verify the portrait mask editor in Foundry](how-to/verify-portrait-mask-editor.md) — preview, persistence and error checks. Read when: verifying the editor in a designated world.
+- [Work as a planner](how-to/work-as-a-planner.md) — feature scope, architecture handoff and plan approval. Read when: the user assigns you the planner role.
 - [Write project notes](how-to/write-notes.md) — templates and index coverage. Read when: writing, moving or reviewing notes.
 
 ## Architecture procedures

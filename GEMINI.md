@@ -1,5 +1,7 @@
 # Gemini Swarm workflow
 
+Start with the [user-assigned role](AGENTS.md#user-assigned-role). The planner uses the Coordinator workflow below. An architect follows the architect guide in `AGENTS.md`. Delegated workers follow their assignments.
+
 ## What this is
 
 Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service stores one mask per exact image path in a world setting. Read README.md for implementation status. Foundry loads the local `main` checkout directly. The [environment note](knowledge/reference/environment.md) identifies the installed path. Use `git rev-parse HEAD` there to identify the deployed revision. For live checks, obtain the designated world, host and server URL from the operator and use the GM and player roles specified by the scenario.

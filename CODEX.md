@@ -2,7 +2,7 @@
 
 ## Planner
 
-Start each feature in a fresh chat opened in the trusted project. The planner defaults live in
+Start with the [user-assigned role](AGENTS.md#user-assigned-role). As the planner, start each feature in a fresh chat opened in the trusted project. The planner defaults live in
 `.codex/config.toml`. Read the shared commands, hard rules and knowledge guidance in `AGENTS.md`.
 At the start of a new feature chat, before creating a worktree or delegating, ask once and wait:
 

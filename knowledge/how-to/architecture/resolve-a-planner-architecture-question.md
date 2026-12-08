@@ -22,7 +22,7 @@ Use this procedure in the architect session when the user brings a question from
 
 4. **Settle the choice with the user.** Explain any material consequences for saved data, integrations, permissions, timing, or migration. Identify a verification case for each affected path. Ask the user to resolve open choices before recording the decision as approved.
 
-5. **Record and return the decision.** For a new or changed contract, update the owning architecture note and implementation index in the assigned worktree. If the existing contract resolves the question, point to its exact section. Give the user the message below to carry back to the planner.
+5. **Record and return the decision.** For a new or changed contract, update the owning architecture note and implementation index in the assigned worktree. If the existing contract resolves the question, point to its exact section. Fill in the return message below. Give it to the user to paste into the original planner chat.
 
 ## Return message
 
