@@ -23,14 +23,14 @@ Keeping only the earlier overview would leave the next agent without subject pag
 
 ## Consequences
 
-The module keeps its local Codex and Gemini workflows, role configurations, six note blanks, validation and release procedures. Empty archive space is tracked so fresh checkouts have the full record layout. The [shared handbook decision](2026-12-08-shared-module-handbook.md) continues to govern reusable guidance and the principle blank. A complete template installation can be verified before the project agent completes the architecture evidence.
+The module keeps its local Codex and Gemini workflows, role configurations, six note blanks, validation and release procedures. Empty archive space is tracked so fresh checkouts have the full record layout. The [shared handbook decision](2026-12-08-shared-module-handbook.md) originally governed reusable guidance and the principle blank. [Keep module knowledge in Git](2026-12-08-repository-local-knowledge.md) records their current ownership. A complete template installation can be verified before the project agent completes the architecture evidence.
 
 ## Applying the template to this checkout
 
 | Template item | Location used by Dynamic Token Mask |
 |---|---|
 | Vault, agent instructions and roles | The vault is `knowledge/`. The agent entry points and the nine Codex configuration and role files keep the module’s [approved workflows](2026-11-23-kb-and-workflow-setup.md), local checks and model settings. |
-| General and module-specific gotchas | [Local gotchas](../gotchas.md) retain module evidence and link to both handbook collections. |
-| Validation, commits, merge and deployment | [Local commands](../how-to/develop-and-validate.md), [live-check evidence](../how-to/use-playwright-mcp-for-foundry.md) and [the local merge runbook](../how-to/merge-a-task-branch.md) own project details. The [handbook](../../../knowledge-base/INDEX.md) owns the shared commit, deployment, browser and live-check procedures. |
+| General and module-specific gotchas | [Local gotchas](../gotchas.md) retain module evidence and link to both Foundry gotchas collections. |
+| Validation, commits, merge and deployment | [Local commands](../how-to/develop-and-validate.md), [live-check evidence](../how-to/use-playwright-mcp-for-foundry.md) and [the local merge runbook](../how-to/merge-a-task-branch.md) own project details. The [knowledge index](../INDEX.md#how-to) lists the commit, deployment, browser and live-check procedures. |
 | Module guide and smoke checklist | The [module overview](../topics/module/_overview.md) and [editor smoke check](../how-to/develop-and-validate.md#editor-smoke-check) identify the representative runtime contribution and lead to the common module checklist. |
-| Record directories and blanks | Existing records track the nonempty directories. `archive/.gitkeep` tracks the empty archive. The [template inventory](../INDEX.md#templates) lists the six local blanks and the handbook principle blank. |
+| Record directories and blanks | Existing records track the nonempty directories. `archive/.gitkeep` tracks the empty archive. The [template inventory](../INDEX.md#templates) lists the six customized blanks and the local principle blank. |

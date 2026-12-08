@@ -1,7 +1,8 @@
 ---
 title: Use the shared module handbook
 date: 2026-12-08
-status: accepted
+status: replaced
+replaced_by: 2026-12-08-repository-local-knowledge.md
 tags: [knowledge-base, workflow]
 ---
 
@@ -21,4 +22,4 @@ Copying the handbook into the module would give standalone checkouts a local cop
 
 ## Consequences
 
-The [knowledge index](../INDEX.md) leads to both collections. Module-specific procedures, decisions and verification evidence stay at their existing paths. A linked checkout needs access to the handbook as a sibling for its documentation checks. See [Worktree handbook links](../reference/environment.md#worktree-handbook-links).
+The [knowledge index](../INDEX.md) leads to both collections. Module-specific procedures, decisions and verification evidence stay at their existing paths. At the time, a linked checkout needed access to the handbook as a sibling for its documentation checks. [Keep module knowledge in Git](2026-12-08-repository-local-knowledge.md) supersedes this arrangement.

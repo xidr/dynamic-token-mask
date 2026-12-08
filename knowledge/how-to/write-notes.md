@@ -29,9 +29,9 @@ Use this guide when writing, moving or retiring notes. Run the checks below afte
 - [Decision](../templates/decision.md) for a choice between alternatives.
 - [Bug report](../templates/bug.md) for an open issue in `bugs/`. Include evidence and steps to reproduce. After a fix, record the regression test, set `status: fixed`, move the note to `bugs/fixed/`, repair incoming links and remove the open index entry.
 - [Feature](../templates/feature.md) for delivered behavior. Record the request, decisions, behavior, exclusions, implementation and verification.
-- [Principle](../../../knowledge-base/templates/principle.md) for a locally approved standing rule. Copy the blank into `knowledge/principles/`, record the approval source, and register it in the principles overview.
+- [Principle](../templates/principle.md) for a locally approved standing rule. Copy the blank into `knowledge/principles/`, record the approval source, and register it in the principles overview.
 
-File module-specific surprises in [Gotchas](../gotchas.md). Cross-module procedures and gotchas live in the shared handbook linked from the [knowledge index](../INDEX.md).
+File module-specific surprises in [Gotchas](../gotchas.md). The [knowledge index](../INDEX.md) lists the Foundry procedures and gotchas kept in this repository.
 
 ## Decision records
 
@@ -41,7 +41,7 @@ When a later decision changes an earlier one, write a successor and keep the ear
 
 ## Check it worked
 
-Run from the worktree root with Bash and Python 3.9 or later. The [worktree handbook setup](../reference/environment.md#worktree-handbook-links) makes the shared links resolvable. This checks active Markdown links and heading fragments, index coverage and display-label ordering, and the exact spelling of `knowledge/INDEX.md`. It also checks that each of the six local blanks and the shared principle blank has one primary entry under Templates and validates the shared instructions and decision metadata. Inspect the diff against the previous revision to confirm that link labels, destinations, literals and decision reasoning survived the edit.
+Run from the worktree root with Bash and Python 3.9 or later. This checks active Markdown links and heading fragments, index coverage and display-label ordering, and the exact spelling of `knowledge/INDEX.md`. It also checks that each of the seven local blanks has one primary entry under Templates and validates the shared instructions and decision metadata. Inspect the diff against the previous revision to confirm that link labels, destinations, literals and decision reasoning survived the edit.
 
 ```bash
 python3 - <<'CHECK'
@@ -54,7 +54,7 @@ from urllib.parse import unquote, urlsplit
 repo = Path.cwd()
 vault = repo / 'knowledge'
 index = vault / 'INDEX.md'
-templates = {'topic.md', 'how-to.md', 'reference.md', 'decision.md', 'bug.md', 'feature.md'}
+templates = {'topic.md', 'how-to.md', 'reference.md', 'decision.md', 'bug.md', 'feature.md', 'principle.md'}
 sections = ('Context', 'Decision', 'Alternatives', 'Consequences')
 shared_sections = ('What this is', 'Commands', 'Hard rules', 'Knowledge base')
 stale_paths = ('knowledge/index.md', 'templates/bug-report.md')
@@ -239,8 +239,6 @@ for section in shared_sections:
 
 template_dir = vault / 'templates'
 template_paths = {template_dir / name for name in templates}
-shared_principle = (repo.parent / 'knowledge-base' / 'templates' / 'principle.md').resolve()
-template_paths.add(shared_principle)
 template_entries = Counter()
 actual = {path.relative_to(template_dir).as_posix() for path in template_dir.rglob('*.md')}
 if actual != templates:
@@ -276,8 +274,8 @@ for source in sorted(sources):
                 continue
             path = unquote(parts.path)
             target = (source.parent / path).resolve() if path else source
-            if Path(path).is_absolute() or not target.exists():
-                errors.append(f'{where}: missing or nonrelative link target {raw!r}')
+            if Path(path).is_absolute() or not target.is_relative_to(repo) or not target.exists():
+                errors.append(f'{where}: missing or nonlocal link target {raw!r}')
                 continue
             if parts.fragment and target.suffix == '.md':
                 if unquote(parts.fragment) not in set(heading_anchors(target)):
@@ -321,7 +319,7 @@ for note in sorted(notes - {index}):
 
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'Knowledge checks passed: {len(entries)} indexed notes, {len(actual)} local templates, 1 shared blank, '
+print(f'Knowledge checks passed: {len(entries)} indexed notes, {len(actual)} local templates, '
       f'{sum(note.parent == vault / "decisions" for note in notes)} decisions.')
 CHECK
 ```

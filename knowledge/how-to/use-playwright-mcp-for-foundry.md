@@ -15,7 +15,7 @@ source: First UI release verification on foundry-dev, 2026-11-23
 
 Use this procedure with the designated Foundry test world and authorized accounts. Follow [Develop and validate](develop-and-validate.md) for world access and module activation. Use separate browser profiles or isolated contexts for GM and player sessions when comparing their results. Keep profiles, credentials, screenshots and other local artifacts outside Foundry `Data/`. Omit credentials, private URLs, account identifiers and private fixture paths from project notes.
 
-The handbook covers [shared browser setup and evidence](../../../knowledge-base/how-to/run-live-foundry-checks/use-playwright-mcp-for-foundry.md). The steps below record the working host configuration and token-art checks for this module.
+Choose the case and record each role’s result using [Run live Foundry checks](run-live-foundry-checks/run-live-foundry-checks.md#check-it-worked). Inspect browser console errors during the run. Two tabs in the same context share sign-in state.
 
 ## Steps
 

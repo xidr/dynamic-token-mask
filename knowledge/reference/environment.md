@@ -28,17 +28,6 @@ The user's table uses Russian and English. This module is system-independent; Da
 
 Foundry serves files from its data directories, including Markdown notes. Do not store credentials, private campaign details, personal IDs, PDFs or extracted rule-book text here. Do not assume `.gitignore` provides HTTP access protection.
 
-## Worktree handbook links
-
-The installed module and the shared handbook are siblings under `Data/modules/`. Module links use the same layout in a linked worktree. For a new project-root worktree this puts the handbook link in `.worktree/knowledge-base`. For an already assigned worktree it uses that checkout’s existing parent. Run the command from the task checkout. If the sibling path is occupied by a different file or directory, report the conflict to the user before changing it.
-
-```bash
-handbook=/opt/foundry-dev/foundrydata/Data/modules/knowledge-base
-checkout=$(git rev-parse --show-toplevel)
-sibling=$(dirname "$checkout")/knowledge-base
-test -f "$handbook/INDEX.md" && { test "$sibling" -ef "$handbook" || ln -sT -- "$handbook" "$sibling"; }
-```
-
 ## Related
 
 - [Develop and validate](../how-to/develop-and-validate.md)

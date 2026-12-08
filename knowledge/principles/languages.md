@@ -9,7 +9,7 @@ source: ../decisions/2026-12-08-module-architecture-and-principles.md
 
 # Working and player-facing languages
 
-This module adopts the handbook’s [language principle](../../../knowledge-base/principles/languages.md). Use English for project notes and commits. Maintain the English and Russian UI keys declared by the module. [Agent hard rules](../../AGENTS.md#hard-rules)
+Use the locale files declared in the manifest for player-facing text. Use English for project notes and commits. Maintain the English and Russian UI keys declared by the module. [Agent hard rules](../../AGENTS.md#hard-rules)
 
 ## Check
 

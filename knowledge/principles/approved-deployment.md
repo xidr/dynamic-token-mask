@@ -9,7 +9,7 @@ source: ../decisions/2026-12-08-module-architecture-and-principles.md
 
 # Approved deployment
 
-This module adopts the handbook’s [approved deployment principle](../../../knowledge-base/principles/approved-deployment.md). The installed checkout is the delivery target. Follow the [local merge procedure](../how-to/merge-a-task-branch.md) for user approval, the tested commit, live checks and cleanup.
+Prepare changes in the assigned task worktree and record the tested revision. The installed checkout is the delivery target. Follow the [local merge procedure](../how-to/merge-a-task-branch.md) for user approval, the tested commit, live checks and cleanup.
 
 ## Check
 

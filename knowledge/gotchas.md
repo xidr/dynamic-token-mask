@@ -9,7 +9,7 @@ status: active
 
 **TL;DR:** Preserve exact paths, check saved snapshots inside the write queue and use each native application's actual host window and loaded image.
 
-For cross-package behavior, see [Shared Foundry gotchas](../../knowledge-base/gotchas.md) and [Module integration gotchas](../../knowledge-base/reference/module/gotchas.md).
+For cross-package behavior, see [Shared Foundry gotchas](reference/foundry-gotchas.md) and [Module integration gotchas](reference/module-gotchas.md).
 
 A wildcard pattern identifies multiple images. Store the resolved image path. Check an editor’s loaded mask inside the queued write, after any earlier operation completes. An earlier comparison can pass while another editor’s save is still pending. Two GM browsers have separate queues and can still overwrite simultaneous whole-setting edits. See [mask storage](reference/mask-storage.md).
 

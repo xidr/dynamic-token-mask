@@ -10,7 +10,7 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 | Document the module architecture | [Project agent assignment](architecture/_overview.md#project-agent-assignment) · [Document existing architecture](how-to/architecture/document-existing-architecture.md) |
 | Check a project rule or investigate a known failure | [Adopted principles](principles/_overview.md) · [Dynamic Token Mask gotchas](gotchas.md) |
 | Test a change or repeat the editor smoke check | [Develop and validate](how-to/develop-and-validate.md) |
-| Find reusable Foundry procedures, gotchas and note blanks | [Shared Foundry module handbook](../../knowledge-base/INDEX.md) |
+| Find reusable Foundry procedures, gotchas and note blanks | [Module smoke check](how-to/check-a-foundry-module.md) · [Gotchas](#gotchas) · [Templates](#templates) |
 
 ## Project guides
 
@@ -33,8 +33,12 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 
 ## How-to
 
+- [Check an enabled Foundry module](how-to/check-a-foundry-module.md) — runtime and content smoke cases. Read when: selecting a representative action.
+- [Check and commit](how-to/commit-and-test.md) — checks by change type. Read when: preparing a tested revision.
+- [Deploy to live](how-to/deploy-to-live.md) — installed revision and client checks. Read when: verifying an approved deployment.
 - [Develop and validate](how-to/develop-and-validate.md) — local checks and runtime validation. Read when: testing a module change.
 - [Merge a task branch](how-to/merge-a-task-branch.md) — approval, checks and cleanup. Read when: preparing or carrying out an approved merge.
+- [Run live Foundry checks](how-to/run-live-foundry-checks/run-live-foundry-checks.md) — fixture, role and persistence evidence. Read when: planning or reporting a live check.
 - [Use Playwright MCP for Foundry checks](how-to/use-playwright-mcp-for-foundry.md) — isolated browser sessions, stdio fallback and GM/player evidence. Read when: verifying Foundry controls or rendered token art.
 - [Verify mask borders in Foundry](how-to/verify-mask-borders.md) — GM and owning-player checks for the border controls and native render paths. Read when: verifying borders in a designated world.
 - [Verify mask shapes in Foundry](how-to/verify-mask-shapes.md) — GM and owning-player checks for all four outlines. Read when: verifying mask shapes in a designated world.
@@ -70,22 +74,25 @@ No open bug records.
 
 ## Gotchas
 
+- [Foundry gotchas](reference/foundry-gotchas.md) — behavior across packages. Read when: investigating a recurring Foundry trap.
 - [Gotchas](gotchas.md) — resolved paths, concurrent writers, application windows and preview textures. Read when: looking up known traps.
+- [Module integration gotchas](reference/module-gotchas.md) — pack translations, host readiness and item drops. Read when: investigating module integration.
 
 ## Decisions
 
 - [Adopt the module architecture workflow and principles](decisions/2026-12-08-module-architecture-and-principles.md) — local adoption and project-agent responsibility. Read when: checking the scope of the template upgrade.
 - [Augment native file picker rows](decisions/2026-11-23-native-file-picker-rows.md) — hook-based integration, exact paths and window ownership. Read when: changing the picker integration.
-- [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md) (replaced in part by [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md)) — the six local blanks now have a shared principle blank alongside them. The link and decision conventions still apply. Read when: writing, moving or reviewing notes.
+- [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md) (replaced in part by [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md)) — the successor added the principle blank, which is now tracked locally. The link and decision conventions still apply. Read when: writing, moving or reviewing notes.
 - [Draw borders inside the mask outline](decisions/2026-11-24-inward-mask-borders.md) — shared crop geometry and lazy version 3 migration. Read when: changing how borders are drawn or stored.
 - [Frame targets in native token transitions](decisions/2026-11-24-native-token-transition-targets.md) — filter identity and texture lifetimes. Read when: changing how native transitions get their crops.
+- [Keep module knowledge in Git](decisions/2026-12-08-repository-local-knowledge.md) — repository ownership and template upgrades. Read when: upgrading this vault.
 - [Keep the square sampling frame for all mask shapes](decisions/2026-11-24-mask-shapes-square-frame.md) — common geometry and lazy storage migration. Read when: changing shape framing or the mask schema.
 - [Knowledge base and workflow setup](decisions/2026-11-23-kb-and-workflow-setup.md) (replaced in part by [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md)) — the successor adopts relative Markdown links, `INDEX.md`, six templates and standardized decision records. Read when: tracing Codex and Gemini roles, approvals or calibration.
 - [Select mask sources for native dynamic rings](decisions/2026-11-24-native-dynamic-ring-subjects.md) — portrait and subject identity and native texture ownership. Read when: changing how ring subjects are resolved or restored.
 - [Share crop drawing and check editor snapshots in the write queue](decisions/2026-11-23-portrait-editor-preview-and-writes.md) — shared preview drawing and conditional writes. Read when: changing how the editor draws crops or saves and removes masks.
 - [Standalone module](decisions/2026-10-22-standalone-module.md) — independent module and repository. Read when: tracing the module's relationship to Foundry systems.
 - [Use derived mesh textures for static token crops](decisions/2026-11-23-static-token-mesh-crops.md) — crop framing and resource ownership. Read when: changing how the renderer builds or releases a crop.
-- [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md) — ownership of reusable guidance and local records. Read when: choosing where to file a lesson or find a blank.
+- [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md) (replaced by [Keep module knowledge in Git](decisions/2026-12-08-repository-local-knowledge.md)) — former server handbook arrangement. Read when: history only.
 - [Warnings for soft game rules](decisions/2026-11-23-warn-not-block.md) — inline warnings and persistent markers. Read when: adding a soft game-rule boundary.
 
 ## Templates
@@ -94,7 +101,7 @@ No open bug records.
 - [Decision template](templates/decision.md)
 - [Feature template](templates/feature.md)
 - [How-To template](templates/how-to.md)
-- [Principle template](../../knowledge-base/templates/principle.md) (shared handbook)
+- [Principle template](templates/principle.md)
 - [Reference template](templates/reference.md)
 - [Topic template](templates/topic.md)
 
