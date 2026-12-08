@@ -18,7 +18,7 @@ Use this procedure to assess whether existing architecture notes are accurate, s
 
 2. **Test navigation from the reader’s starting point.** Start at the [architecture overview](../../architecture/_overview.md) with a realistic question. Follow the links to the relevant subsystem, workflow, owner, and evidence. Render the diagrams and inspect their labels and arrows. Note where answering the question required knowledge the documentation never supplied.
 
-3. **Verify the substantive claims.** For shipped behavior, trace the named callers at the stated revision. Check ownership, call direction, state changes, and authority. For planned behavior, compare the notes with the approved contract and check whether they give callers consistent obligations and a verifiable outcome.
+3. **Verify the substantive claims.** For shipped behavior, trace the named callers at the stated revision. For each Level 4 diagram, follow the named symbols through each material branch. Check that the actual return, write or cleanup matches the guarantee and that the cited evidence exercises it. Check ownership, call direction, state changes, and authority. For planned behavior, compare the notes with the approved contract and check whether they give callers consistent obligations and a verifiable outcome.
 
 4. **Check the claimed coverage.** Compare the overview, inventory, diagrams, and subject notes. Look for missing entry points, contradictory ownership, intentional differences presented as universal behavior, and planned work presented as shipped. Follow test and live-evidence links far enough to establish what they actually demonstrate.
 

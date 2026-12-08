@@ -27,7 +27,7 @@ Checked on 2026-12-08 against `dc9a20d`. All 15 hook registrations in the entry 
 
 | Checkpoint walk from the overview | Evidence and outcome |
 |---|---|
-| [Explicit ring subject](diagrams/04-contracts/ring-subject-selection.md) | The stored subject selects B. Its mask and cached subject base produce a crop in the installed native frame. Removing B’s mask restores native B. On Foundry 14.369 at `cabdfef`, GM and owning player saw explicit-subject replacement and removal on placed tokens and held clones. [Ring results](../features/native-dynamic-rings.md) |
+| [Explicit ring subject](diagrams/04-component-implementation/ring-subject-selection.md) | The stored subject selects B. Its mask and cached subject base produce a crop in the installed native frame. Removing B’s mask restores native B. On Foundry 14.369 at `cabdfef`, GM and owning player saw explicit-subject replacement and removal on placed tokens and held clones. [Ring results](../features/native-dynamic-rings.md) |
 | [Legacy read](content-and-compatibility.md#read-a-legacy-circle) | At ready and on exact-path lookup the store validates version 1. Its canonical circle reaches ordinary crop drawing without a setting write. A subsequent polygon or customized border can raise the stored version. [Store regression cases](../../tests/mask-store.test.mjs) |
 | [Interrupted transition](diagrams/03-workflows/interrupted-transition.md) | An obsolete context cannot install its late crop on the new target. On Foundry 14.369 at `4d249b2`, GM and owning player observed the final cropped B or native C persist past the superseded fade. [Renderer tests](../../tests/mask-renderer.test.mjs) · [Fade results](../features/native-token-previews-and-transitions.md#foundry-14369-post-merge-verification) |
 
@@ -42,6 +42,8 @@ All nine Mermaid diagrams rendered in the standalone viewer. The review checked 
 | Which components share the crop geometry? | Added the prototype thumbnail’s call to shared drawing alongside the editor and token renderer. [Subsystem diagram](diagrams/02-subsystems/mask-components.md) · [thumbnailContent](../../scripts/prototype-mask-preview.mjs) |
 | Who decides whether a fade may use a crop? | The renderer looks up the named Foundry animation, matches the token and filter, then reads the native target after preparation. The interruption diagram now assigns those checks to their owner. [Interrupted transition](diagrams/03-workflows/interrupted-transition.md) · [MaskRenderer.transition and #frameTarget](../../scripts/mask-renderer.mjs) |
 | What does mask removal restore? | The renderer restores the original texture only while its crop is still installed, then releases the reference. The mesh remains Foundry’s. [Removal workflow](diagrams/03-workflows/remove-and-reload.md) · [MaskRenderer.#releaseCrop](../../scripts/mask-renderer.mjs) |
+
+The [Level 4 component implementation diagrams](diagrams/04-component-implementation/_overview.md) were rechecked at `b288b0f`. The store and renderer traces match the source, all three diagrams rendered, and each links back to its parent workflow. All 78 Node tests passed. The earlier Foundry observations below retain their original revisions.
 
 ### Design concern
 

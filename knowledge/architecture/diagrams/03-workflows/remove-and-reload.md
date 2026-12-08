@@ -36,4 +36,4 @@ A stale snapshot rejects the removal before the setting write. A successful remo
 
 In the historical Foundry 14.369 check at `6505b71`, both roles reloaded with the mask still saved and saw the crop return. They then observed restoration of the native portraits on removal. [GM and owning-player observations](../../../how-to/verify-mask-borders.md#check-it-worked)
 
-[Parent view](../02-subsystems/mask-components.md) · [Conditional write](../04-contracts/conditional-save.md) · [State and authority](../../state-and-authority.md) · [Evidence and pending checks](../../migration-baseline.md)
+[Parent view](../02-subsystems/mask-components.md) · [Conditional write](../04-component-implementation/conditional-save.md) · [State and authority](../../state-and-authority.md) · [Evidence and pending checks](../../migration-baseline.md)

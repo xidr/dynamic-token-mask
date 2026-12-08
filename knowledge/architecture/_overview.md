@@ -34,7 +34,7 @@ Finish by following [Review architecture documentation](../how-to/architecture/r
 - [Level 1 · Module in Foundry](diagrams/01-system/_overview.md) — package context. Read when: mapping the module, its users and its Foundry environment.
 - [Level 2 · Subsystems](diagrams/02-subsystems/_overview.md) — component interactions. Read when: mapping responsibilities and handoffs between components.
 - [Level 3 · Workflows](diagrams/03-workflows/_overview.md) — action sequences. Read when: tracing one action to its visible or persisted result.
-- [Level 4 · Contracts](diagrams/04-contracts/_overview.md) — inputs, results and failure cases. Read when: checking the obligations of an owner and its callers.
+- [Level 4 · Component implementation](diagrams/04-component-implementation/_overview.md) — source symbols, branches and observable results. Read when: tracing how the store or renderer delivers a guarantee to its caller.
 
 ## Procedures
 
@@ -44,14 +44,14 @@ Use the [architect assignment guide](../how-to/architecture/work-as-an-architect
 
 ### Trace a caller
 
-- A ring with explicit subject B uses B’s mask and source pixels. Follow [ring subject selection](diagrams/04-contracts/ring-subject-selection.md) to compare it with an implicit subject and an ordinary portrait.
+- A ring with explicit subject B uses B’s mask and source pixels. Follow [ring subject selection](diagrams/04-component-implementation/ring-subject-selection.md) to compare it with an implicit subject and an ordinary portrait.
 - A legacy circle keeps its stored version when read. Follow [read a legacy circle](content-and-compatibility.md#read-a-legacy-circle) from world startup to the first token draw or API read.
 - A superseded fade can finish loading after the next update. Follow the [interrupted image transition](diagrams/03-workflows/interrupted-transition.md) to see who can still install or restore its target.
 - For other callers start with the [Foundry event inventory](foundry-integration.md) and [crop consumers](rules-and-resolution.md#where-each-caller-draws).
 
 ### Follow a mask edit
 
-At `dc9a20d`, start with the [module context](diagrams/01-system/module-context.md) and follow **Next level** through the components, picker save and conditional-write contract. The [implementation baseline](migration-baseline.md) distinguishes source evidence from observed client behavior.
+Start with the [module context](diagrams/01-system/module-context.md) and follow **Next level** through the components, picker save and the store’s conditional-write implementation. The workflow traces use `dc9a20d`. Level 4 was checked at `b288b0f`, with the same runtime code and tests. The [implementation baseline](migration-baseline.md) distinguishes source evidence from observed client behavior.
 
 | Step | Owner and contract |
 |---|---|

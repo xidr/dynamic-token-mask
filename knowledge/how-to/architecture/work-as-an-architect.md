@@ -42,7 +42,7 @@ Choose the level that answers the reader’s question. Register the diagram in i
 | 1 · System or module | Where does the package fit among users, Foundry, and other packages? | [01-system/](../../architecture/diagrams/01-system/_overview.md) |
 | 2 · Subsystem | Which component owns the responsibility and where does it hand off work? | [02-subsystems/](../../architecture/diagrams/02-subsystems/_overview.md) |
 | 3 · Workflow | How does one action reach its observable outcome? | [03-workflows/](../../architecture/diagrams/03-workflows/_overview.md) |
-| 4 · Component and data contracts | Which inputs, results, ownership, and compatibility obligations do callers rely on? | [04-contracts/](../../architecture/diagrams/04-contracts/_overview.md) |
+| 4 · Component implementation | Which symbols, decisions and state changes deliver the contract to the caller? | [04-component-implementation/](../../architecture/diagrams/04-component-implementation/_overview.md) |
 
 ## Check it worked
 

@@ -32,4 +32,4 @@ sequenceDiagram
 
 Changing the token's subject field itself enters via `updateToken`. If B was already the prepared implicit subject, `subjectChanged` waits for relevant animation contexts and requests redraw if the drawn state is still current and stored ownership changed. Replacing a mask while dragging and switching the document's subject while dragging are different actions. Foundry canceled the held gesture on a remote subject switch in the recorded run. [Native ring observations](../../../features/native-dynamic-rings.md) · [Renderer regressions](../../../../tests/mask-renderer.test.mjs)
 
-[Parent view](../02-subsystems/mask-components.md) · [Ring subject selection](../04-contracts/ring-subject-selection.md) · [Foundry integration](../../foundry-integration.md) · [Evidence and pending checks](../../migration-baseline.md)
+[Parent view](../02-subsystems/mask-components.md) · [Ring subject selection](../04-component-implementation/ring-subject-selection.md) · [Foundry integration](../../foundry-integration.md) · [Evidence and pending checks](../../migration-baseline.md)
