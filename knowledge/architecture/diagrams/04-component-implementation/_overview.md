@@ -10,7 +10,7 @@ status: active
 
 These diagrams follow shipped code at `b288b0f`. Each starts at a store or renderer entry point and follows the branches that produce the caller-visible result. Open the parent workflow for the sequence across components.
 
-- [Conditional save](conditional-save.md) — Read when: tracing what happens to a stale edit.
+- [Conditional writes](conditional-writes.md) — Read when: tracing how save and remove handle stale edits, unchanged records and absent keys.
 - [Ring subject selection](ring-subject-selection.md) — stored and prepared subject paths. Read when: choosing the mask key and the source pixels.
 - [Transition target lifetime](transition-target-lifetime.md) — guarded substitution and release. Read when: checking which texture a completing context may restore.
 

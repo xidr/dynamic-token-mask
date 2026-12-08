@@ -29,4 +29,4 @@ sequenceDiagram
     R->>R: Install crop on eligible mesh
 ```
 
-[Parent view](../02-subsystems/mask-components.md) · [Next level](../04-component-implementation/conditional-save.md) · [Owning subject](../../state-and-authority.md) · [Evidence and pending checks](../../migration-baseline.md)
+[Parent view](../02-subsystems/mask-components.md) · [Next level · How the store saves a mask](../04-component-implementation/conditional-writes.md) · [Owning subject](../../state-and-authority.md) · [Evidence and pending checks](../../migration-baseline.md)

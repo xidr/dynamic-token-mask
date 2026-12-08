@@ -31,4 +31,4 @@ The editor uses this canonical form for its expected snapshot. An unchanged save
 | `remove(src, {expected}?)` | Under the same queue and permission check, resolves to true after deleting a saved entry or false for an absent entry when the expectation permits it. |
 | `expected` for either writer | Omission permits any current record. Null requires absence. A supplied record must match the canonical current value for the key. A mismatch rejects with `MaskConflictError`. The queue orders writes within one client. |
 
-[API registration and callers](foundry-integration.md) · [Conditional save implementation](diagrams/04-component-implementation/conditional-save.md) · [Storage tests](../../tests/mask-store.test.mjs) · [Evidence and open checks](migration-baseline.md)
+[API registration and callers](foundry-integration.md) · [Conditional writes](diagrams/04-component-implementation/conditional-writes.md) · [Storage tests](../../tests/mask-store.test.mjs) · [Evidence and open checks](migration-baseline.md)
