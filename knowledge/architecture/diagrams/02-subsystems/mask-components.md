@@ -21,9 +21,10 @@ flowchart TD
     H -->|Update indicators| Picker
     H -->|Update thumbnail| P[Prototype preview]
     H -->|Refresh matching tokens| R[Canvas renderer]
-    R -->|Draw derived art| D
+    P -->|Draw thumbnail crop| D
+    R -->|Draw token crop| D
 ```
 
-The prototype adapter also calls the shared crop drawing function for an eligible thumbnail. The [workflow index](../03-workflows/_overview.md) follows removal and reload, a ring subject update and an interrupted fade. [PrototypeMaskPreview](../../../../scripts/prototype-mask-preview.mjs)
+The prototype adapter applies the drawn thumbnail through CSS on the sheet. The [workflow index](../03-workflows/_overview.md) follows removal and reload, a ring subject update and an interrupted fade. [PrototypeMaskPreview](../../../../scripts/prototype-mask-preview.mjs)
 
 [Parent view](../01-system/module-context.md) · [Next level](../03-workflows/save-from-picker.md) · [Owning subject](../../component-boundaries.md) · [Evidence and pending checks](../../migration-baseline.md)

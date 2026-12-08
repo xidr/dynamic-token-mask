@@ -9,7 +9,7 @@ status: active
 
 **TL;DR:** Record finished Codex work here.
 
-Last verified: 2026-11-24
+Last verified: 2026-12-08
 
 See [Model calibration](_overview.md) for the schema.
 
@@ -31,3 +31,4 @@ See [Model calibration](_overview.md) for the schema.
 | 2026-12-08 | shared-handbook-upgrade | docs | Codex | Planner applied the template upgrade | Planner checked the documentation | 0 | Linked worktrees need the handbook beside the checkout. | Local blanks and project evidence retained. |
 | 2026-12-08 | complete-module-knowledge | docs | Codex | Planner applied the template | Planner checked template coverage and reader routes | 0 | Existing notes and handbook pages cover several template items under different paths. | Architecture findings assigned to the project agent. |
 | 2026-12-08 | manual-role-guides | docs | Codex | Applied generalized revision `efcc4d9` | Checked role links, handoffs and the knowledge index | 0 | — | Retained the module’s runtime checkpoint and tool-specific execution workflows. |
+| 2026-12-08 | document-existing-architecture | docs | Codex | Project architect, 3 batches | Architect self-review, accepted after corrections | 1 | Corrected the prototype crop call, transition checks and removal order. | Nine diagrams across four levels. Six Node files and all 78 cases passed against `dc9a20d`. |

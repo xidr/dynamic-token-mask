@@ -17,10 +17,12 @@ sequenceDiagram
     participant C as Crop cache
     participant T as Native filter
     F->>R: updateToken for incoming portrait A
-    R->>F: Match context and animated progress uniform
-    F-->>R: Native target prepared
+    R->>F: Look up named animation
+    R->>R: Match token and one filter with animated progress
+    F-->>R: Native preparation completes
+    R->>T: Read prepared target
     R->>C: Acquire A crop for this context
-    F->>R: Update selects B before A crop is ready
+    F->>R: B supersedes the named context for A
     C-->>R: A crop finishes
     R->>R: Check context, mesh, filter and native target
     Note over R,T: Superseded A cannot replace B

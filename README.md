@@ -26,6 +26,8 @@ A GM can use **Show border** on any shape, choose a color and set the width to 0
 
 Open this folder as its own IDE project and Git repository.
 
+To trace a GM’s mask edit through storage to the player’s token, follow the four diagram levels in the [architecture overview](knowledge/architecture/_overview.md#follow-a-mask-edit). The [implementation baseline](knowledge/architecture/migration-baseline.md) records the source revision, automated results and outstanding checks by role.
+
 - `module.json`: Foundry module manifest.
 - `scripts/main.js`: registers storage and the editor menu, exposes the module API and wires renderer, prototype preview and picker hooks.
 - `scripts/mask-store.mjs`: validated world-level mask persistence.

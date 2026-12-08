@@ -22,7 +22,8 @@ sequenceDiagram
     S->>W: Persist collection without path
     W-->>P: onChange with new collection
     P-->>R: Local hook includes removed path
-    R->>R: Release crop and restore owned mesh
+    R->>R: Restore original if crop still installed
+    R->>R: Release crop reference
     R->>P: Look up path again
     P-->>R: No record
     Note over P,R: Player reloads the world

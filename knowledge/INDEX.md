@@ -6,7 +6,7 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 
 | Task | Read |
 |---|---|
-| Understand the module or trace a mask from editor to token | [Module overview](topics/module/_overview.md) · [Architecture](architecture/_overview.md) |
+| Understand the module or trace a mask from editor to token | [Module overview](topics/module/_overview.md) · [Architecture](architecture/_overview.md) · [Verification and open checks](architecture/migration-baseline.md#documentation-review) |
 | Document the module architecture | [Project agent assignment](architecture/_overview.md#project-agent-assignment) · [Document existing architecture](how-to/architecture/document-existing-architecture.md) |
 | Check a project rule or investigate a known failure | [Adopted principles](principles/_overview.md) · [Dynamic Token Mask gotchas](gotchas.md) |
 | Test a change or repeat the editor smoke check | [Develop and validate](how-to/develop-and-validate.md) |
