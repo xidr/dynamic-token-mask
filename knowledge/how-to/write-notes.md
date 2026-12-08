@@ -18,7 +18,7 @@ Use this guide when writing, moving or retiring notes. Run the checks below afte
 1. Start with the [knowledge index](../INDEX.md) and relevant topic overview. Search existing notes with `rg`. Favor recent evidence and report contradictions.
 2. Use lowercase kebab-case filenames and the matching template. Prefix decision filenames with their date. Record conclusions, evidence and dates, with examples and limitations where relevant. Distinguish verified behavior from proposals. Date topic verification after checking the code or procedure.
 3. Write relative Markdown links from the containing file. Use `[Write project notes](how-to/write-notes.md)` from the index and `[Write project notes](../../how-to/write-notes.md)` from a topic subfolder. Include `.md` and keep the existing link label and any heading fragment when migrating links. Repair incoming links when moving a note.
-4. Register active notes alphabetically within their section in the index or the area's `_overview.md`. Register new principle notes in the [principles overview](../principles/_overview.md). Use one bullet with a relative link, a summary and a **Read when** hint. Keep fixed bug reports reachable by search and remove their open index entries. Keep retired knowledge with `status: outdated` and a link to its replacement.
+4. Register active notes alphabetically within their section in the index or the area's `_overview.md`. Register architecture subjects and diagram level indexes in the [architecture task index](../architecture/_overview.md#task-index). Register each diagram page in its level index. Register new principle notes in the [principles overview](../principles/_overview.md). Use one bullet with a relative link, a summary and a **Read when** hint. Keep fixed bug reports reachable by search and remove their open index entries. Keep retired knowledge with `status: outdated` and a link to its replacement.
 5. At finish, update the builder tool's calibration log as described in [Model calibration](../topics/model-calibration/_overview.md).
 
 ## Templates
@@ -282,9 +282,14 @@ for source in sorted(sources):
             if parts.fragment and target.suffix == '.md':
                 if unquote(parts.fragment) not in set(heading_anchors(target)):
                     errors.append(f'{where}: missing heading for {raw!r}')
-            in_overview = (source.name == '_overview.md'
-                           and (source.is_relative_to(vault / 'topics') or source.parent == vault / 'principles')
-                           and target.parent == source.parent and target != source)
+            same_area = (target.parent == source.parent
+                         and (source.is_relative_to(vault / 'topics')
+                              or source.is_relative_to(vault / 'architecture')
+                              or source.parent == vault / 'principles'))
+            diagram_level = (source == vault / 'architecture' / '_overview.md'
+                             and target.name == '_overview.md'
+                             and target.parent.parent == vault / 'architecture' / 'diagrams')
+            in_overview = source.name == '_overview.md' and target != source and (same_area or diagram_level)
             if match.start() == 2 and visible.startswith('- ') and (source == index or in_overview):
                 start, end = match.span(1)
                 label = inline_code.sub(code_text, line[start:end]).casefold()

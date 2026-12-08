@@ -7,6 +7,7 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 | Task | Read |
 |---|---|
 | Understand the module or trace a mask from editor to token | [Module overview](topics/module/_overview.md) · [Architecture](architecture/_overview.md) |
+| Document the module architecture | [Project agent assignment](architecture/_overview.md#project-agent-assignment) · [Document existing architecture](how-to/architecture/document-existing-architecture.md) |
 | Check a project rule or investigate a known failure | [Adopted principles](principles/_overview.md) · [Dynamic Token Mask gotchas](gotchas.md) |
 | Test a change or repeat the editor smoke check | [Develop and validate](how-to/develop-and-validate.md) |
 | Find reusable Foundry procedures, gotchas and note blanks | [Shared Foundry module handbook](../../knowledge-base/INDEX.md) |
@@ -43,6 +44,15 @@ Use the **Read when** hints to find the notes you need. The [authoring guide](ho
 - [Verify the portrait mask editor in Foundry](how-to/verify-portrait-mask-editor.md) — preview, persistence and error checks. Read when: verifying the editor in a designated world.
 - [Write project notes](how-to/write-notes.md) — templates and index coverage. Read when: writing, moving or reviewing notes.
 
+## Architecture procedures
+
+- [Design a new architecture](how-to/architecture/design-a-new-architecture.md) — target design procedure. Read when: designing a new capability or changing ownership.
+- [Document existing architecture](how-to/architecture/document-existing-architecture.md) — source and caller tracing. Read when: starting the project-agent documentation assignment.
+- [Resolve a planner’s architecture question](how-to/architecture/resolve-a-planner-architecture-question.md) — design decision handoff. Read when: settling a caller or ownership question.
+- [Review architecture documentation](how-to/architecture/review-architecture-documentation.md) — evidence and navigation checks. Read when: checking architecture claims against the implementation.
+- [Run the planner’s architecture checkpoint](how-to/architecture/run-the-architect.md) — existing contract assessment. Read when: preparing a runtime feature plan.
+- [Work as the project architect](how-to/architecture/work-as-an-architect.md) — architect assignment guide. Read when: choosing a design, documentation or review assignment.
+
 ## Features
 
 - [Colored mask borders](features/colored-mask-borders.md) — optional inward borders for all four shapes. Read when: changing, using or verifying mask borders.
@@ -63,6 +73,7 @@ No open bug records.
 
 ## Decisions
 
+- [Adopt the module architecture workflow and principles](decisions/2026-12-08-module-architecture-and-principles.md) — local adoption and project-agent responsibility. Read when: checking the scope of the template upgrade.
 - [Augment native file picker rows](decisions/2026-11-23-native-file-picker-rows.md) — hook-based integration, exact paths and window ownership. Read when: changing the picker integration.
 - [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md) (replaced in part by [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md)) — the six local blanks now have a shared principle blank alongside them. The link and decision conventions still apply. Read when: writing, moving or reviewing notes.
 - [Draw borders inside the mask outline](decisions/2026-11-24-inward-mask-borders.md) — shared crop geometry and lazy version 3 migration. Read when: changing how borders are drawn or stored.
@@ -86,4 +97,4 @@ No open bug records.
 - [Reference template](templates/reference.md)
 - [Topic template](templates/topic.md)
 
-Open `knowledge/` as an Obsidian vault.
+Retired records belong in `archive/`. Open `knowledge/` as an Obsidian vault.

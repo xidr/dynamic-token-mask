@@ -14,6 +14,8 @@ An explicit choice in the opening request answers the question. Keep the choice 
 and review rounds of this feature. On resume, recover it from the approved plan or chat history.
 Only the feature planner asks this question.
 
+For a runtime feature, complete the [architecture checkpoint](knowledge/how-to/architecture/run-the-architect.md#planning-checkpoint) before proposing the finished plan. Reopen it if a builder finds an unresolved caller or ownership conflict.
+
 Inspect the affected code and propose requirements, a testable plan, the first batch and its builder tier.
 
 - Routine: a local precedent and direct verification cover the change.

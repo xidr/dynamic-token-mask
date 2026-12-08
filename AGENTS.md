@@ -4,7 +4,7 @@ Codex reads CODEX.md. Antigravity reads GEMINI.md. Delegated roles follow their 
 
 ## What this is
 
-Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service stores one mask per exact image path in a world setting. Read README.md for implementation status.
+Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service stores one mask per exact image path in a world setting. Read README.md for implementation status. Foundry loads the local `main` checkout directly. The [environment note](knowledge/reference/environment.md) identifies the installed path. Use `git rev-parse HEAD` there to identify the deployed revision. For live checks, obtain the designated world, host and server URL from the operator and use the GM and player roles specified by the scenario.
 
 ## Commands
 
@@ -24,13 +24,14 @@ Dynamic Token Mask is a standalone Foundry VTT 14 module. A JavaScript service s
 - Verify rendering in a designated test world before claiming compatibility. Obtain permission before restarting Foundry or enabling the module in a campaign. Leave unrelated systems, modules and worlds alone.
 - For authorized browser validation, follow [Use Playwright MCP for Foundry checks](knowledge/how-to/use-playwright-mcp-for-foundry.md). Use isolated GM and player sessions when comparing roles, collect HTML snapshots and rendered canvas screenshots as applicable, and record observed results and pending steps by role. Keep browser profiles and artifacts outside Foundry `Data/`.
 - For new soft game-rule boundaries, warn inline before confirmation and keep a visible marker on the result. Enforce technical, security, permission, idempotency and schema guards strictly.
+- Apply the [adopted principles](knowledge/principles/_overview.md) in planning, implementation and review. Before a runtime feature plan, follow the [architecture checkpoint](knowledge/how-to/architecture/run-the-architect.md#planning-checkpoint).
 - Confirm IDE project targeting before using symbol inspections. See `knowledge/reference/ide-tools.md`.
 
 ## Knowledge base
 
 Start at [knowledge/INDEX.md](knowledge/INDEX.md) in the current checkout. Use its reading hints to find the relevant topic overview and notes. Search with rg, favor recent evidence, and flag contradictions. Keep project records and verification evidence in this vault. The index also links the shared Foundry module handbook for reusable procedures and gotchas.
 Use topics for area overviews, reference for contracts, how-to for procedures, decisions for dated choices, features for delivered behavior, bugs for open reports and bugs/fixed for resolved reports. File surprises in gotchas.md.
-Use the six local templates and the shared principle blank listed in the index. Trace runtime changes through the architecture overview and check adopted rules in the principles overview. Use relative Markdown links with `.md` extensions. Follow the [authoring guide](knowledge/how-to/write-notes.md) and run its [checks](knowledge/how-to/write-notes.md#check-it-worked) for knowledge-base changes. Verify topic claims against code and date the evidence. Ask before large restructures. At finish, update the README and notes as applicable, then list changed files.
+Use the six local templates and the shared principle blank listed in the index. For the project agent documenting existing architecture, start at the [assignment](knowledge/architecture/_overview.md#project-agent-assignment) and follow [Document existing architecture](knowledge/how-to/architecture/document-existing-architecture.md). Use relative Markdown links with `.md` extensions. Follow the [authoring guide](knowledge/how-to/write-notes.md) and run its [checks](knowledge/how-to/write-notes.md#check-it-worked) for knowledge-base changes. Verify topic claims against code and date the evidence. Ask before large restructures. At finish, update the README and notes as applicable, then list changed files.
 
 ## Shared with other tools
 

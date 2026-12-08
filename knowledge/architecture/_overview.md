@@ -10,7 +10,39 @@ status: active
 
 The [manifest](../../module.json) loads [scripts/main.js](../../scripts/main.js) directly. Version 0.1.0 declares Foundry 14 as its minimum and leaves the verified version unset. It declares English and Russian, a stylesheet, and no required host system, package dependencies or compendium packs. The [module overview](../topics/module/_overview.md) records the Foundry builds and client roles actually exercised.
 
-## Follow a mask edit
+## Project agent assignment
+
+Document Dynamic Token Mask’s existing architecture from this module’s checkout. Follow [Document existing architecture](../how-to/architecture/document-existing-architecture.md) and the [adopted principles](../principles/_overview.md). Record the commit you inspect in the [implementation baseline](migration-baseline.md).
+
+Start with the dated mask-edit trace below. Check its callers against current source, then populate the applicable subject pages and diagram levels. Link each finding to a source path and symbol, relevant decision, test or dated GM/player observation. Identify the revision for each kind of evidence. Record any untraced paths or unanswered questions. Use the delivery plan when a future change has approval.
+
+Finish by following [Review architecture documentation](../how-to/architecture/review-architecture-documentation.md) and running the [knowledge checks](../how-to/write-notes.md#check-it-worked). Return the documented revision, changed pages, and remaining gaps.
+
+## Task index
+
+- [Architecture delivery plan](refactor-plan.md) — approved work and its pilot callers. Read when: planning an approved change to an architecture contract.
+- [Component boundaries](component-boundaries.md) — responsibilities and handoffs. Read when: finding a component owner and the callers that depend on it.
+- [Content and compatibility](content-and-compatibility.md) — record identities and consumers. Read when: checking an existing saved mask or a consumer contract.
+- [Foundry integration](foundry-integration.md) — registrations and runtime dependencies. Read when: tracing a hook, setting, control or public API.
+- [Implementation baseline](migration-baseline.md) — revision and evidence inventory. Read when: recording what a specific revision and test actually establish.
+- [Module map](current-system-map.md) — package scope and entry points. Read when: identifying the package boundary and its entry points.
+- [Rules and resolution](rules-and-resolution.md) — inputs, calculations and outcomes. Read when: tracing a framing or crop calculation.
+- [State and authority](state-and-authority.md) — permissions, persistence and visibility. Read when: identifying readers, writers and state lifetimes.
+
+## Diagrams
+
+- [Level 1 · Module in Foundry](diagrams/01-system/_overview.md) — package context. Read when: mapping the module, its users and its Foundry environment.
+- [Level 2 · Subsystems](diagrams/02-subsystems/_overview.md) — component interactions. Read when: mapping responsibilities and handoffs between components.
+- [Level 3 · Workflows](diagrams/03-workflows/_overview.md) — action sequences. Read when: tracing one action to its visible or persisted result.
+- [Level 4 · Contracts](diagrams/04-contracts/_overview.md) — inputs, results and failure cases. Read when: checking the obligations of an owner and its callers.
+
+## Procedures
+
+Use the [architect assignment guide](../how-to/architecture/work-as-an-architect.md) to choose between documenting existing code, designing a change and reviewing a baseline. For a runtime feature plan, start with the [planner checkpoint](../how-to/architecture/run-the-architect.md#planning-checkpoint).
+
+## Verified starting points
+
+### Follow a mask edit
 
 | Step | Owner and contract |
 |---|---|
