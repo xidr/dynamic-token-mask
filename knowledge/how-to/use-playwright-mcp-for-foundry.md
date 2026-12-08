@@ -1,7 +1,7 @@
 ---
 title: Use Playwright MCP for Foundry checks
 created: 2026-11-23
-updated: 2026-11-24
+updated: 2026-12-08
 tags: [how-to, playwright, validation]
 status: active
 source: First UI release verification on foundry-dev, 2026-11-23
@@ -14,6 +14,8 @@ source: First UI release verification on foundry-dev, 2026-11-23
 ## When to use
 
 Use this procedure with the designated Foundry test world and authorized accounts. Follow [Develop and validate](develop-and-validate.md) for world access and module activation. Use separate browser profiles or isolated contexts for GM and player sessions when comparing their results. Keep profiles, credentials, screenshots and other local artifacts outside Foundry `Data/`. Omit credentials, private URLs, account identifiers and private fixture paths from project notes.
+
+The handbook covers [shared browser setup and evidence](../../../knowledge-base/how-to/run-live-foundry-checks/use-playwright-mcp-for-foundry.md). The steps below record the working host configuration and token-art checks for this module.
 
 ## Steps
 

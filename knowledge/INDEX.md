@@ -2,6 +2,20 @@
 
 Use the **Read when** hints to find the notes you need. The [authoring guide](how-to/write-notes.md) covers links, templates and validation.
 
+## Start here
+
+| Task | Read |
+|---|---|
+| Understand the module or trace a mask from editor to token | [Module overview](topics/module/_overview.md) · [Architecture](architecture/_overview.md) |
+| Check a project rule or investigate a known failure | [Adopted principles](principles/_overview.md) · [Dynamic Token Mask gotchas](gotchas.md) |
+| Test a change or repeat the editor smoke check | [Develop and validate](how-to/develop-and-validate.md) |
+| Find reusable Foundry procedures, gotchas and note blanks | [Shared Foundry module handbook](../../knowledge-base/INDEX.md) |
+
+## Project guides
+
+- [Adopted principles](principles/_overview.md) — local rules and their approval sources. Read when: planning or reviewing a change.
+- [Architecture](architecture/_overview.md) — manifest, hooks, storage and rendering ownership. Read when: tracing a mask change through the module.
+
 ## Topics
 
 - [Gemini Swarm](topics/gemini-swarm-workflow.md) — models, roles and user approvals. Read when: planning or reviewing in Antigravity.
@@ -50,7 +64,7 @@ No open bug records.
 ## Decisions
 
 - [Augment native file picker rows](decisions/2026-11-23-native-file-picker-rows.md) — hook-based integration, exact paths and window ownership. Read when: changing the picker integration.
-- [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md) — relative links, six templates and decision metadata. Read when: writing, moving or reviewing notes.
+- [Common conventions for module knowledge](decisions/2026-11-23-v13-knowledge-conventions.md) (replaced in part by [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md)) — the six local blanks now have a shared principle blank alongside them. The link and decision conventions still apply. Read when: writing, moving or reviewing notes.
 - [Draw borders inside the mask outline](decisions/2026-11-24-inward-mask-borders.md) — shared crop geometry and lazy version 3 migration. Read when: changing how borders are drawn or stored.
 - [Frame targets in native token transitions](decisions/2026-11-24-native-token-transition-targets.md) — filter identity and texture lifetimes. Read when: changing how native transitions get their crops.
 - [Keep the square sampling frame for all mask shapes](decisions/2026-11-24-mask-shapes-square-frame.md) — common geometry and lazy storage migration. Read when: changing shape framing or the mask schema.
@@ -59,6 +73,7 @@ No open bug records.
 - [Share crop drawing and check editor snapshots in the write queue](decisions/2026-11-23-portrait-editor-preview-and-writes.md) — shared preview drawing and conditional writes. Read when: changing how the editor draws crops or saves and removes masks.
 - [Standalone module](decisions/2026-10-22-standalone-module.md) — independent module and repository. Read when: tracing the module's relationship to Foundry systems.
 - [Use derived mesh textures for static token crops](decisions/2026-11-23-static-token-mesh-crops.md) — crop framing and resource ownership. Read when: changing how the renderer builds or releases a crop.
+- [Use the shared module handbook](decisions/2026-12-08-shared-module-handbook.md) — ownership of reusable guidance and local records. Read when: choosing where to file a lesson or find a blank.
 - [Warnings for soft game rules](decisions/2026-11-23-warn-not-block.md) — inline warnings and persistent markers. Read when: adding a soft game-rule boundary.
 
 ## Templates
@@ -67,6 +82,7 @@ No open bug records.
 - [Decision template](templates/decision.md)
 - [Feature template](templates/feature.md)
 - [How-To template](templates/how-to.md)
+- [Principle template](../../knowledge-base/templates/principle.md) (shared handbook)
 - [Reference template](templates/reference.md)
 - [Topic template](templates/topic.md)
 

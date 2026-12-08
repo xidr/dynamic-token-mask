@@ -1,7 +1,7 @@
 ---
 title: Environment
 created: 2026-10-22
-updated: 2026-11-23
+updated: 2026-12-08
 tags: [foundry, paths]
 status: active
 source: Project setup conversation and existing server knowledge, 2026-10-22
@@ -27,6 +27,17 @@ Historical server knowledge (2026-10-22) records Foundry VTT 14.367 and the `fou
 The user's table uses Russian and English. This module is system-independent; Dark Heresy-specific rules and deployment conventions are not module requirements. No dedicated module test world has been selected.
 
 Foundry serves files from its data directories, including Markdown notes. Do not store credentials, private campaign details, personal IDs, PDFs or extracted rule-book text here. Do not assume `.gitignore` provides HTTP access protection.
+
+## Worktree handbook links
+
+The installed module and the shared handbook are siblings under `Data/modules/`. Module links use the same layout in a linked worktree. If the task checkout lives elsewhere, run this from its root to make the handbook available beside it. An existing sibling that points elsewhere requires a different worktree parent.
+
+```bash
+handbook=/opt/foundry-dev/foundrydata/Data/modules/knowledge-base
+checkout=$(git rev-parse --show-toplevel)
+sibling=$(dirname "$checkout")/knowledge-base
+test -f "$handbook/INDEX.md" && { test "$sibling" -ef "$handbook" || ln -sT -- "$handbook" "$sibling"; }
+```
 
 ## Related
 

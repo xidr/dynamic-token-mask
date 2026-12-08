@@ -1,13 +1,13 @@
 ---
 title: Write project notes
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-08
 tags: [workflow]
 status: active
 ---
 # Write project notes
 
-**TL;DR:** File evidence with its topic, choose the matching template and register the note in the [knowledge index](../INDEX.md) or its topic overview.
+**TL;DR:** File evidence with its topic, choose the matching template and register the note in the [knowledge index](../INDEX.md) or its area overview.
 
 ## When to use
 
@@ -18,7 +18,7 @@ Use this guide when writing, moving or retiring notes. Run the checks below afte
 1. Start with the [knowledge index](../INDEX.md) and relevant topic overview. Search existing notes with `rg`. Favor recent evidence and report contradictions.
 2. Use lowercase kebab-case filenames and the matching template. Prefix decision filenames with their date. Record conclusions, evidence and dates, with examples and limitations where relevant. Distinguish verified behavior from proposals. Date topic verification after checking the code or procedure.
 3. Write relative Markdown links from the containing file. Use `[Write project notes](how-to/write-notes.md)` from the index and `[Write project notes](../../how-to/write-notes.md)` from a topic subfolder. Include `.md` and keep the existing link label and any heading fragment when migrating links. Repair incoming links when moving a note.
-4. Register active notes alphabetically within their section in the index or the area's `_overview.md`. Use one bullet with a relative link, a summary and a **Read when** hint. Keep fixed bug reports reachable by search and remove their open index entries. Keep retired knowledge with `status: outdated` and a link to its replacement.
+4. Register active notes alphabetically within their section in the index or the area's `_overview.md`. Register new principle notes in the [principles overview](../principles/_overview.md). Use one bullet with a relative link, a summary and a **Read when** hint. Keep fixed bug reports reachable by search and remove their open index entries. Keep retired knowledge with `status: outdated` and a link to its replacement.
 5. At finish, update the builder tool's calibration log as described in [Model calibration](../topics/model-calibration/_overview.md).
 
 ## Templates
@@ -29,8 +29,9 @@ Use this guide when writing, moving or retiring notes. Run the checks below afte
 - [Decision](../templates/decision.md) for a choice between alternatives.
 - [Bug report](../templates/bug.md) for an open issue in `bugs/`. Include evidence and steps to reproduce. After a fix, record the regression test, set `status: fixed`, move the note to `bugs/fixed/`, repair incoming links and remove the open index entry.
 - [Feature](../templates/feature.md) for delivered behavior. Record the request, decisions, behavior, exclusions, implementation and verification.
+- [Principle](../../../knowledge-base/templates/principle.md) for a locally approved standing rule. Copy the blank into `knowledge/principles/`, record the approval source, and register it in the principles overview.
 
-File transferable surprises in [Gotchas](../gotchas.md).
+File module-specific surprises in [Gotchas](../gotchas.md). Cross-module procedures and gotchas live in the shared handbook linked from the [knowledge index](../INDEX.md).
 
 ## Decision records
 
@@ -40,7 +41,7 @@ When a later decision changes an earlier one, write a successor and keep the ear
 
 ## Check it worked
 
-Run from the worktree root with Bash and Python 3.9 or later. This checks active Markdown links and heading fragments, index coverage and display-label ordering, and the exact spelling of `knowledge/INDEX.md`. It also checks that each of the six templates has one primary entry under Templates and validates the shared instructions and decision metadata. Inspect the diff against the previous revision to confirm that link labels, destinations, literals and decision reasoning survived the edit.
+Run from the worktree root with Bash and Python 3.9 or later. The [worktree handbook setup](../reference/environment.md#worktree-handbook-links) makes the shared links resolvable. This checks active Markdown links and heading fragments, index coverage and display-label ordering, and the exact spelling of `knowledge/INDEX.md`. It also checks that each of the six local blanks and the shared principle blank has one primary entry under Templates and validates the shared instructions and decision metadata. Inspect the diff against the previous revision to confirm that link labels, destinations, literals and decision reasoning survived the edit.
 
 ```bash
 python3 - <<'CHECK'
@@ -238,6 +239,8 @@ for section in shared_sections:
 
 template_dir = vault / 'templates'
 template_paths = {template_dir / name for name in templates}
+shared_principle = (repo.parent / 'knowledge-base' / 'templates' / 'principle.md').resolve()
+template_paths.add(shared_principle)
 template_entries = Counter()
 actual = {path.relative_to(template_dir).as_posix() for path in template_dir.rglob('*.md')}
 if actual != templates:
@@ -279,7 +282,8 @@ for source in sorted(sources):
             if parts.fragment and target.suffix == '.md':
                 if unquote(parts.fragment) not in set(heading_anchors(target)):
                     errors.append(f'{where}: missing heading for {raw!r}')
-            in_overview = (source.name == '_overview.md' and source.is_relative_to(vault / 'topics')
+            in_overview = (source.name == '_overview.md'
+                           and (source.is_relative_to(vault / 'topics') or source.parent == vault / 'principles')
                            and target.parent == source.parent and target != source)
             if match.start() == 2 and visible.startswith('- ') and (source == index or in_overview):
                 start, end = match.span(1)
@@ -289,7 +293,7 @@ for source in sorted(sources):
                 last_label = label
                 if source == index and target in template_paths:
                     if in_templates:
-                        template_entries[target.name] += 1
+                        template_entries[target] += 1
                     else:
                         errors.append(f'{where}: template entry {target.name} must be under Templates')
                 if target in notes and archived(target):
@@ -299,10 +303,10 @@ for source in sorted(sources):
                         errors.append(f'{where}: expected one index entry with a reading hint')
                     entries[target] = line
 
-for name in sorted(templates):
-    if template_entries[name] != 1:
-        errors.append(f'knowledge/INDEX.md: expected one primary entry for templates/{name} '
-                      f'under Templates, found {template_entries[name]}')
+for target in sorted(template_paths):
+    if template_entries[target] != 1:
+        errors.append(f'knowledge/INDEX.md: expected one primary entry for {target} '
+                      f'under Templates, found {template_entries[target]}')
 
 for note in sorted(notes - {index}):
     if not archived(note) and not note.is_relative_to(template_dir) and note not in entries:
@@ -312,7 +316,7 @@ for note in sorted(notes - {index}):
 
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'Knowledge checks passed: {len(entries)} indexed notes, {len(actual)} templates, '
+print(f'Knowledge checks passed: {len(entries)} indexed notes, {len(actual)} local templates, 1 shared blank, '
       f'{sum(note.parent == vault / "decisions" for note in notes)} decisions.')
 CHECK
 ```

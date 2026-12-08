@@ -1,7 +1,7 @@
 ---
 title: Develop and validate
 created: 2026-10-22
-updated: 2026-11-24
+updated: 2026-12-08
 tags: [development, validation]
 status: active
 source: Project setup conversation and existing server knowledge, 2026-10-22
@@ -47,6 +47,12 @@ For runtime testing, agree on a test world, enable the module there when authori
 For authorized browser checks, follow [Use Playwright MCP for Foundry checks](use-playwright-mcp-for-foundry.md) for isolated GM and player sessions, HTML snapshots and screenshots of the rendered canvas. Record observed results and pending steps for each role.
 
 Before marking a Foundry version verified in the manifest, exercise the implemented behavior on that version. Record useful findings and known compatibility limits in the knowledge base.
+
+## Editor smoke check
+
+Use the runtime case in [Check an enabled Foundry module](../../../knowledge-base/how-to/check-a-foundry-module.md). Record the designated host, Foundry build, module revision and roles for this run. The [environment note](../reference/environment.md) records the current test-world arrangements.
+
+As GM, open **Portrait Mask Editor** in Configure Settings, frame a dedicated static portrait and save. Compare the rendered crop on two matching tokens in the GM and player sessions. Reopen the editor to verify persistence, remove the mask and confirm the original art returns on both clients. The [editor verification procedure](verify-portrait-mask-editor.md) owns the fixtures, role checks and recorded observations.
 
 ## Related
 

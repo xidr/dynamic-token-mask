@@ -1,7 +1,7 @@
 ---
 title: Module overview
 created: 2026-10-22
-updated: 2026-11-24
+updated: 2026-12-08
 tags: [module, scope]
 status: active
 source: Project setup conversation, 2026-10-22, and scripts/main.js, scripts/mask-renderer.mjs, scripts/mask-editor.mjs, scripts/mask-file-picker.mjs and scripts/prototype-mask-preview.mjs
@@ -24,6 +24,8 @@ On 2026-11-24, the GM and owning player tested the preceding native token workfl
 - The canvas renderer uses the portrait mask for implicit dynamic ring subjects and the subject mask for explicit subjects. When a subject has no applicable mask, Foundry supplies native art. [Native dynamic rings](../../features/native-dynamic-rings.md)
 - A hidden world setting supports legacy circle and polygon collections and upgrades to version 3 when a mask with non-default border settings is first saved. See [mask storage](../../reference/mask-storage.md). No dependencies or build pipeline have been introduced.
 - The project has its own Git repository, initialized on `main`; no remote was configured during setup.
+
+For hook and state ownership, follow the [architecture overview](../../architecture/_overview.md). For a representative runtime check, follow the [editor smoke check](../../how-to/develop-and-validate.md#editor-smoke-check). Check [Dynamic Token Mask gotchas](../../gotchas.md) before changing these paths.
 
 ## Open design questions
 

@@ -1,7 +1,9 @@
 ---
 title: Common conventions for module knowledge
 date: 2026-11-23
-status: accepted
+status: replaced in part
+replaced_by: "2026-12-08-shared-module-handbook.md"
+replaced_part: "The six local templates are supplemented by the shared handbook principle blank."
 tags: [knowledge-base, workflow]
 ---
 

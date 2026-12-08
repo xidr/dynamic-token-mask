@@ -1,7 +1,7 @@
 ---
 title: Codex calibration log
 created: 2026-11-23
-updated: 2026-11-24
+updated: 2026-12-08
 tags: [workflow]
 status: active
 ---
@@ -28,3 +28,4 @@ See [Model calibration](_overview.md) for the schema.
 | 2026-11-24 | add-mask-shapes | feature | Codex | Astra Medium, 1 Difficult batch. Sol High, 2 Standard batches. | Astra Medium, Accept for all 3 implementation batches | 0 | None | Native agents. All 6 Node test files passed. Foundry 14.369 checks covered the GM and owning player and reproduced a stale scene preview on rapid portrait changes. |
 | 2026-11-24 | mask-borders | feature | Codex | Astra Medium, 1 Difficult batch. Sol Medium, 1 Routine fix. | Astra Medium, Accept after fixes → Accept | 1 | The range input rounded valid fractional widths such as 2.04% on reopen. | Native agents. Six Node test files passed. Foundry 14.369 checks covered the GM and owning player. The placed-crop matrix passed for both roles at three widths per shape. Fresh canvases matched all 12 placed crops exactly. The wide editor footer needed repositioning. |
 | 2026-11-24 | scene-preview-redraw | bug fix | Codex | Astra Medium, 1 Difficult batch. Sol Medium, 1 Routine fix. | Astra Medium, Accept after fixes → Accept | 1 | Use the prepared preview path because the raw field value can contain surrounding whitespace. | Native agents. All 78 Node tests passed. Foundry 14.369 reproduced the original issue. Live verification at `32a07d9` confirmed rapid and whitespace-padded returns and the placed crops after Cancel and Apply. |
+| 2026-12-08 | shared-handbook-upgrade | docs | Codex | Planner applied the template upgrade | Planner checked the documentation | 0 | Linked worktrees need the handbook beside the checkout. | Local blanks and project evidence retained. |

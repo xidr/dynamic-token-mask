@@ -1,13 +1,15 @@
 ---
 title: Merge a task branch
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-08
 tags: [workflow]
 status: active
 ---
 # Merge a task branch
 
 **TL;DR:** The user approves a tested fast-forward into the live main checkout.
+
+The handbook describes the [shared merge procedure](../../../knowledge-base/how-to/merge-a-task-branch.md). For this live checkout, use the project steps below.
 
 1. Record the absolute task and main paths from `git worktree list --porcelain`. Verify each with `git -C "$task" status -sb` and `git -C "$live" status -sb`. Verify the task branch and main respectively. Preserve user changes. Stop on overlap, unexpected staged changes or a dirty task checkout.
 2. In the task checkout rebase the finished branch with `git -C "$task" rebase main`. Preserve both sides of knowledge index additions. Run the [authoring checks](write-notes.md#check-it-worked) for Markdown-only work and knowledge-base changes. For changes beyond Markdown, run the full suite and applicable checks in [Develop and validate](develop-and-validate.md). Report the tested revision and ask for merge approval.
